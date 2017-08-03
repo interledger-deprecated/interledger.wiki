@@ -7,7 +7,7 @@ The Interledger Testnet-of-Testnets ("IToT") is still under construction, but yo
 ## First step: Interledger over XRP
 
 When you set up an IToT node, it doesn't matter which ledger you connect to first. Just like it doesn't matter whether you connect to the internet via WiFi or Ethernet or 3G. The easiest way to set up an IToT node, so far, is using a NodeJS script running on your laptop, in combination with an XRP testnet account. First, we need an Interledger payment script. Interledger payments are quite simple in fact, you just need to send the generate a random string called the fulfillment, and then send the SHA256 hash of that fulfillment along with your ledger-specific transfer. If you pay to yourself then you can easily reply to the incoming payment from the same script, using the fulfillment of the SHA256 condition. In a NodeJS script, this can be done as follows:
-* Install NodeJS, for instance using the [Node Version Manager (nvm)](https://github.com/creationix/nvm#installation).
+* Install NodeJS version 6 or higher, for instance using the [Node Version Manager (nvm)](https://github.com/creationix/nvm#installation).
 * Run `npm install crypto ilp-packet uuid`
 * save the following code as `test-payment.js`:
 ```js
