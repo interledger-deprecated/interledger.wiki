@@ -48,9 +48,9 @@ module.exports = function(sender, receiver, connector) {
   })
 }
 ```
-The next step is to get an XRP testnet wallet! :) So go to https://ripple.com/build/ripple-test-net/ and click 'Generate credentials'. Now put the values from there in a second NodeJS script, called 'xrp-tester.js'. Say your 'ADDRESS' is for instance 'rKVxyVcWApvaKCEhEiXgJWdg2hdGuTwDEV' and your 'SECRET' is for instance 'shRm6dnkLMzTxBUMgCy6bB6jweS3X'. As you can see, your wallet already contains 10,000 test-XRP, and on the right you see the server for 'WEBSOCKETS' is 'wss://s.altnet.rippletest.net:51233'.
-The only other thing you need to know to complete your NodeJS script, is that we're running a connector at XRP testnet address 'rPpjQCZL3tzXPo4Qx8Fm7Pe5s1Xsa98cHg', which you can test against. So now you can compose the following NodeJS script, using all those values:
-* Download the plugin for connecting to XRP: npm install ilp-plugin-xrp-escrow
+The next step is to get an XRP testnet wallet! :) So go to https://ripple.com/build/ripple-test-net/ and click 'Generate credentials'. Now put the values from there in a second NodeJS script, called 'xrp-tester.js'. Say your `'ADDRESS'` is for instance 'rKVxyVcWApvaKCEhEiXgJWdg2hdGuTwDEV' and your `'SECRET'` is for instance 'shRm6dnkLMzTxBUMgCy6bB6jweS3X'. As you can see, your wallet already contains 10,000 test-XRP, and on the right you see the server for `'WEBSOCKETS'` is 'wss://s.altnet.rippletest.net:51233'.
+The only other thing you need to know to complete your xrp-tester.js script, is that we're running a service at XRP testnet address 'rPpjQCZL3tzXPo4Qx8Fm7Pe5s1Xsa98cHg', which you can use as the `CONNECTOR` to test against. So now you can compose the second NodeJS script, using all those values:
+* Download the plugin for connecting to XRP: `npm install ilp-plugin-xrp-escrow`
 * Save the following as xrp-tester.js (but filling in your own values for ADDRESS and SECRET):
 ```js
 // the values from earlier, fill in your own ones here!
