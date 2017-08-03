@@ -24,7 +24,14 @@ refundAmount = sourceAmount * exchangeRateAtEnd / exchangeRateAtStart
 rollbackFee = sourceAmount - refundAmount
 ```
 
-For instance, if the rate from XRP to ETH is 100:1, and you need to pay a source amount of 1000 XRP to get a destination amount of 10 ETH. If that payment fails, and by the time that payment rolls back the price of 1 ETH has dropped from 100 XRP down to 99 XRP, then since the connector has had to keep ETH on hold during this price drop, they cannot give you back the full 1000 XRP you put in; you would only get back `refundAmount = sourceAmount * exchangeRateAtEnd / exchangeRateAtStart = 1000 XRP * (99/1) / (100/1) = 990 XRP`. The way this would be implemented would be that the full 1000 XRP rolls back into your on-ledger wallet, but the connector takes the difference of 10 XRP out of your off-ledger account, as a rollback fee.
+For instance, if the rate from XRP to ETH is 100:1, and you need to pay a source amount of 1000 XRP to get a destination amount of 10 ETH. If that payment fails, and by the time that payment rolls back the price of 1 ETH has dropped from 100 XRP down to 99 XRP, then since the connector has had to keep ETH on hold during this price drop, they cannot give you back the full 1000 XRP you put in; you would only get back:
+```js
+refundAmount =
+sourceAmount * exchangeRateAtEnd / exchangeRateAtStart =
+1000 XRP * (99/1) / (100/1) =
+990 XRP
+```
+The way this would be implemented would be that the full 1000 XRP rolls back into your on-ledger wallet, but the connector takes the difference of 10 XRP out of your off-ledger account, as a rollback fee.
 
 If you repeatedly pay your connector from your on-ledger wallet, then it may make sense to set up a payment channel from your on-ledger wallet to your connector's on-ledger interface. You can set up this channel on-ledger, and then send claim updates for it to your connector's API. Also, you could ask your connector to set up a payment channel to your on-ledger account (the connector would charge you interest over this channel's outstanding amount), and the connector would then make updated claims available to you from its API.
 
