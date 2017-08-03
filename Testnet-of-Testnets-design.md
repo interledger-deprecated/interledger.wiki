@@ -24,12 +24,15 @@ refundAmount = sourceAmount * exchangeRateAtEnd / exchangeRateAtStart
 rollbackFee = sourceAmount - refundAmount
 ```
 
-For instance, if the rate from XRP to ETH is 100:1, and you need to pay a source amount of 1000 XRP to get a destination amount of 10 ETH. If that payment fails, and by the time that payment rolls back the price of 1 ETH has dropped from 100 XRP down to 99 XRP, then since the connector has had to keep ETH on hold during this price drop, they cannot give you back the full 1000 XRP you put in; you would only get back:
+To give an example, say the rate from XRP to ETH is 100:1. That means you need to pay a source amount of 1000 XRP to get a destination amount of 10 ETH. If that payment fails, and by the time that payment rolls back the price of 1 ETH has dropped from 100 XRP down to 99 XRP, then since the connector has had to keep ETH on hold during this price drop, they cannot give you back the full 1000 XRP you put in; you would only get back:
 ```js
-refundAmount =
-sourceAmount * exchangeRateAtEnd / exchangeRateAtStart =
-1000 XRP * (99/1) / (100/1) =
-990 XRP
+exchangeRateAtStart = 100 XRP/ETH
+exchangeRateAtEnd = 99 XRP/ETH
+sourceAmount = 1000 XRP
+destinationAmount = 10 ETH
+refundAmount = sourceAmount * exchangeRateAtEnd / exchangeRateAtStart =
+1000 XRP * (99/1) / (100/1) = 990 XRP
+rollbackFee = sourceAmount - refundAmount = 1000 XRP - 990 XRP = 10 XRP
 ```
 The way this would be implemented would be that the full 1000 XRP rolls back into your on-ledger wallet, but the connector takes the difference of 10 XRP out of your off-ledger account, as a rollback fee.
 
