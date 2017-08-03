@@ -94,8 +94,8 @@ docker run -it --net=host ubuntu /bin/bash
 > export NVM_DIR="$HOME/.nvm"
 > [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 > [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-> nvm install 6
-> nvm use 6
+> nvm install 7
+> nvm use 7
 > vim test-payment.js
 ```
 
@@ -143,7 +143,7 @@ docker run -it --net=host geth-$NETWORK geth attach http://localhost:8545
 > exit
 ```
 
-From the host, or on MacOS, from inside the ubuntu container you created:
+From the host, make sure you have node version 7 or up installed, or on MacOS, from inside the ubuntu container you created:
 ```sh
 npm install crypto ilp-packet uuid https://github.com/interledgerjs/ilp-plugin-ethereum.git#mj-dev
 DEBUG=* node eth-tester.js
