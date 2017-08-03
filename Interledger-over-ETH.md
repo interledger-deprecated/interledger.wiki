@@ -93,8 +93,9 @@ const ADDRESS1 = '0x534B76F8528E5458EA58589426745D9FBCD794ED'
 const SECRET1 = 'jai1uNgee2shaikeepai7ca0chahQu7eilah5boo'
 const ADDRESS2 = '0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C'
 const SECRET2 = 'AhbeiQuie0ohshohshaa6kaew9mohMie1me9job3'
-const CONNECTOR = '0x45A0C640B129E50C3DA474CAD9936DFD7D77868F'
 const PREFIX = 'test.crypto.eth.rinkeby.'
+// or:
+// const PREFIX = 'test.crypto.eth.ropsten.'
 
 const pay = require('./test-payment')
 const Plugin = require('ilp-plugin-ethereum')
@@ -116,7 +117,7 @@ const receiver = new Plugin({
 })
 
 // pay from wallet 1 to wallet 2 via the connector:
-pay(sender, receiver, PREFIX + CONNECTOR)
+pay(sender, receiver, PREFIX + ADDRESS2)
 ```
 
 Make sure you have the 'test-payment.js' file from the [Interledger over XRP tutorial](Interledger-over-XRP) in the same folder, next to your xrp-tester.js script. Now you can unlock your wallets and make a test payment:
