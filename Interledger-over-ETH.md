@@ -63,12 +63,12 @@ pwgen 40 2
 > AhbeiQuie0ohshohshaa6kaew9mohMie1me9job3
 docker run -it --net=host geth-$NETWORK geth attach http://localhost:8545
 > personal.newAccount('jai1uNgee2shaikeepai7ca0chahQu7eilah5boo')
-"0x534B76F8528E5458EA58589426745D9FBCD794ED"
+"0x534b76f8528e5458ea58589426745d9fbcd794ed"
 > personal.newAccount('AhbeiQuie0ohshohshaa6kaew9mohMie1me9job3')
-"0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C"
+"0xb8eb3e2a6c5e41C27fe92ed28306590ea99cf13c"
 ```
 
-Now go to https://ropsten.etherscan.io/ or https://rinkeby.etherscan.io/and in the box at the top, search for your newly created wallets (0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C without quotes). Once they show up, you can get some funding into the sending one.
+Now go to https://ropsten.etherscan.io/ or https://rinkeby.etherscan.io/ and in the box at the top, search for your newly created wallets (0xb8eb3e2a6c5e41C27fe92ed28306590ea99cf13c without quotes). Once they show up, you can get some funding into the sending one.
 
 We're working on an Interledger faucet that would allow you to easily get some funds into your wallet on any testnet, but for now you'll have to use the testnet-native faucet:
 
@@ -84,14 +84,14 @@ One point to note that's maybe not so obvious, is that your wallet is tied to yo
 
 This also means that if you repeat the "init" step of your geth node, wiping out its copy of the blockchain, then your wallet is also lost, even if you still have both its address and its secret. This is also the reason why (unlike for the XRP testnet) everybody has to run a geth node in order to participate.
 
-Once you have your two wallet addresses and secrets, put them in the following file, and save it as 'eth-tester.js'. Make sure to use upper case hex alphabet for addresses (0123456789ABCDEF).
+Once you have your two wallet addresses and secrets, put them in the following file, and save it as 'eth-tester.js'. Don't forget the `.toUpperCase()` for the addresses.
 
 * `eth-tester.js`
 ```js
 const PROVIDER = 'http://localhost:8545'
-const ADDRESS1 = '0x534B76F8528E5458EA58589426745D9FBCD794ED'
+const ADDRESS1 = '0x534b76f8528e5458ea58589426745d9fbcd794ed'.toUpperCase()
 const SECRET1 = 'jai1uNgee2shaikeepai7ca0chahQu7eilah5boo'
-const ADDRESS2 = '0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C'
+const ADDRESS2 = '0xb8eb3e2a6c5e41C27fe92ed28306590ea99cf13c'.toUpperCase()
 const SECRET2 = 'AhbeiQuie0ohshohshaa6kaew9mohMie1me9job3'
 const PREFIX = 'test.crypto.eth.rinkeby.'
 // or:
