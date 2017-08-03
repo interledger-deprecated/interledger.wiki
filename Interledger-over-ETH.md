@@ -76,7 +76,7 @@ We're working on an Interledger faucet that would allow you to easily get some f
 
 * For Rinkeby, create a gist on https:gist.github.com, containing just that string, and paste the gist URL into the 'Crypto Faucet' page of https://www.rinkeby.io/. It should say 'Funding request accepted', and a funding transaction of 3 Ether should show op in the 'Block Explorer' page when you search for your wallet again.
 
-* For Ropsten, use http://faucet.ropsten.be:3001/.
+* For Ropsten, use http://faucet.ropsten.be:3001/. It seems though that this faucet has been dry for over a month, so you could also try `miner.start(8)` in the geth-attach cli, and wait to see `eth.getBalance(eth.accounts[0])` to become non-zero (`miner.stop()` or stop the container if you want to give up). 
 
 You only have to fund the first wallet. The second wallet you created will be the
 receiver in your test transaction, so you don't have to fund it. (you can only fund one account every 8 hours, so make sure you don't have typos, and you don't forget the secret for the wallet you're funding).
