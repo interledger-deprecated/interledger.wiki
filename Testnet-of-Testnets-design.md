@@ -20,18 +20,19 @@ When your off-ledger account is empty, you can refill it by making a payment to 
 For big amounts where it's ok to wait a bit longer (paying or getting paid), it's probably better to pay from your on-ledger account, because that way you don't have to trust the connector for the full in-flight amount (we call this paying through a trustless connector). Your connector may require you to link your on-ledger wallet to your off-ledger account so that it can charge you a rollback fee if the payment fails. The rollback fee is typically:
 
 ```js
-refundAmount = sourceAmount * exchangeRateAtEnd / exchangeRateAtStart
+destinationAmount = sourceAmount / exchangeRateAtStartTime
+refundAmount = destinationAmount * exchangeRateAtRefundTime
 rollbackFee = sourceAmount - refundAmount
 ```
 
 To give an example, say the rate from XRP to ETH is 100:1. That means you need to pay a source amount of 1000 XRP to get a destination amount of 10 ETH. If that payment fails, and by the time that payment rolls back the price of 1 ETH has dropped from 100 XRP down to 99 XRP, then since the connector has had to keep ETH on hold during this price drop, they cannot give you back the full 1000 XRP you put in; you would only get back:
 ```js
-exchangeRateAtStart = 100 XRP/ETH
-exchangeRateAtEnd = 99 XRP/ETH
+exchangeRateAtStartTime = 100 XRP/ETH
+exchangeRateAtRefundTime = 99 XRP/ETH
 sourceAmount = 1000 XRP
 destinationAmount = 10 ETH
-refundAmount = sourceAmount * exchangeRateAtEnd / exchangeRateAtStart =
-1000 XRP * (99/1) / (100/1) = 990 XRP
+refundAmount = sourceAmount / exchangeRateAtStart * exchangeRateAtRefundTime =
+1000 XRP / (100/1) * (99/1) = 990 XRP
 rollbackFee = sourceAmount - refundAmount = 1000 XRP - 990 XRP = 10 XRP
 ```
 The way this would be implemented would be that the full 1000 XRP rolls back into your on-ledger wallet, but the connector takes the difference of 10 XRP out of your off-ledger account, as a rollback fee.
