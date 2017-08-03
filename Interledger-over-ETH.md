@@ -85,6 +85,20 @@ This also means that if you repeat the "init" step of your geth node, wiping out
 
 Once you have your two wallet addresses and secrets, put them in the following file, and save it as 'eth-tester.js'. Don't forget the `.toUpperCase()` for the addresses, and don't accidentally upper case the 'x' from the '0x' prefix.
 
+If you're on MacOS, then you need to enter into a container to get access to the rpc interface:
+```sh
+docker run -it --net=host ubuntu /bin/bash
+> apt update
+> apt install -y curl vim git
+> curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.2/install.sh | bash
+> export NVM_DIR="$HOME/.nvm"
+> [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+> [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+> nvm install 6
+> nvm use 6
+> vim test-payment.js
+```
+
 * `eth-tester.js`
 ```js
 const PROVIDER = 'http://localhost:8545'
@@ -115,17 +129,22 @@ const receiver = new Plugin({
   prefix: PREFIX
 })
 
-// pay from wallet 1 to wallet 2 via the connector:
+// pay from wallet 1 to wallet 2:
 pay(sender, receiver, PREFIX + ADDRESS2)
 ```
 
 Make sure you have the 'test-payment.js' file from the [Interledger over XRP tutorial](Interledger-over-XRP) in the same folder, next to your xrp-tester.js script. Now you can unlock your wallets and make a test payment:
 
+From the host:
 ```sh
-npm install https://github.com/michielbdejong/ilp-plugin-ethereum.git
 docker run -it --net=host geth-$NETWORK geth attach http://localhost:8545
 > personal.unlockAccount('0x534B76F8528E5458EA58589426745D9FBCD794ED', 'jai1uNgee2shaikeepai7ca0chahQu7eilah5boo')
 > personal.unlockAccount('0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C', 'AhbeiQuie0ohshohshaa6kaew9mohMie1me9job3')
 > exit
+```
+
+From the host, or on MacOS, from inside the ubuntu container you created:
+```sh
+npm install crypto ilp-packet uuid https://github.com/interledgerjs/ilp-plugin-ethereum.git#mj-dev
 DEBUG=* node eth-tester.js
 ```
