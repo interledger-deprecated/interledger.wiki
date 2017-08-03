@@ -1,3 +1,5 @@
+# WARNING
+### Currently, the Rinkeby testnet seems to be unreachable, and on the Ropsten testnet, it seems that the [faucet](http://faucet.ropsten.be:3001/) has [run dry](https://ropsten.etherscan.io/address/0x687422eea2cb73b5d3e242ba5456b782919afc85).
 
 Sending Interledger payments over Ethereum's testnet is slightly more complicated, because you need to run a geth node, connected to the Rinkeby network.
 
