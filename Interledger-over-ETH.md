@@ -124,7 +124,7 @@ Make sure you have the 'test-payment.js' file from the [Interledger over XRP tut
 
 ```sh
 npm install https://github.com/michielbdejong/ilp-plugin-ethereum.git
-docker run -it --net=host michielbdejong/geth-rinkeby geth attach http://localhost:8545
+docker run -it --net=host geth-$NETWORK geth attach http://localhost:8545
 > personal.unlockAccount('0x534B76F8528E5458EA58589426745D9FBCD794ED', 'jai1uNgee2shaikeepai7ca0chahQu7eilah5boo')
 > personal.unlockAccount('0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C', 'AhbeiQuie0ohshohshaa6kaew9mohMie1me9job3')
 > exit
