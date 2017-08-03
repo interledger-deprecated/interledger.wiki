@@ -76,22 +76,21 @@ We're working on an Interledger faucet that would allow you to easily get some f
 
 * For Ropsten, use http://faucet.ropsten.be:3001/.
 
-Follow the rest of the [readme instructions](https://github.com/michielbdejong/geth-rinkeby-docker) to get geth-rinkeby running. You will have to create
-your wallet and get it funded, but you don't need to compile/deploy a contract. You do need to create a second wallet, but that one will be the
-receiver in your test transaction, so you don't have to fund it (you can only fund one account every 8 hours, so make sure you don't have typos, and you don't forget the secret for the wallet you're funding).
+You only have to fund the first wallet. The second wallet you created will be the
+receiver in your test transaction, so you don't have to fund it. (you can only fund one account every 8 hours, so make sure you don't have typos, and you don't forget the secret for the wallet you're funding).
 
 One point to note that's maybe not so obvious, is that your wallet is tied to your geth node. You can connect to your own geth node to unlock your wallet using your secret, but if you try to do that on another geth node, it will not work. You can type `eth.accounts` into the geth-attach cli to see which wallets "live" at that particular geth node.
 
 This also means that if you repeat the "init" step of your geth node, wiping out its copy of the blockchain, then your wallet is also lost, even if you still have both its address and its secret. This is also the reason why (unlike for the XRP testnet) everybody has to run a geth node in order to participate.
 
-Once you have your two wallet addresses and secrets, put them in the following file, and save it as 'eth-tester.js'. Don't forget the `.toUpperCase()` for the addresses.
+Once you have your two wallet addresses and secrets, put them in the following file, and save it as 'eth-tester.js'. Don't forget the `.toUpperCase()` for the addresses, and don't accidentally upper case the 'x' from the '0x' prefix.
 
 * `eth-tester.js`
 ```js
 const PROVIDER = 'http://localhost:8545'
-const ADDRESS1 = '0x534b76f8528e5458ea58589426745d9fbcd794ed'.toUpperCase()
+const ADDRESS1 = '0x' + '534b76f8528e5458ea58589426745d9fbcd794ed'.toUpperCase()
 const SECRET1 = 'jai1uNgee2shaikeepai7ca0chahQu7eilah5boo'
-const ADDRESS2 = '0xb8eb3e2a6c5e41C27fe92ed28306590ea99cf13c'.toUpperCase()
+const ADDRESS2 = '0x' + 'b8eb3e2a6c5e41C27fe92ed28306590ea99cf13c'.toUpperCase()
 const SECRET2 = 'AhbeiQuie0ohshohshaa6kaew9mohMie1me9job3'
 const PREFIX = 'test.crypto.eth.rinkeby.'
 // or:
