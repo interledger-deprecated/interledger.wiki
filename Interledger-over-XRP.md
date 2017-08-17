@@ -79,3 +79,91 @@ test success! { id: '665f9fb5-6988-47a9-a3c3-1ec27974ec96',
   expiresAt: '2017-08-03T09:01:21.000Z' } G2rV3ennnA3BWL3aJVNa46_jNEfKhEggn6oJYiEWDNg
 ```
 
+## Becoming a connector
+
+The previous test showed how you can send an Interledger payment from your XRP testnet wallet, to the XRP-compatible connector running on `test.crypto.xrp.rPpjQCZL3tzXPo4Qx8Fm7Pe5s1Xsa98cHg`, back to your own wallet.
+
+The next step is to look at what this connector is actually doing. The connector you tested against runs on Heroku, and this is its source code:
+
+```js
+console.log('Instantiating xrp-to-xrp testnet connector',
+  process.env.ADDRESS,
+  process.env.SECRET,
+  process.env.WEBSOCKETS,
+  process.env.PREFIX
+)
+const Packet = require('ilp-packet')
+const uuid = require('uuid/v4')
+
+const Plugin = require('ilp-plugin-xrp-escrow')
+const plugins = {
+  xrp: new Plugin({
+    secret: process.env.SECRET,
+    server: process.env.WEBSOCKETS,
+    prefix: process.env.PREFIX
+  })
+}
+const kv = {
+  store: {},
+  set(k, v) { this.store[k] = v },
+  get(k) { return this.store[k] }
+}
+
+function getNextHop(transfer) {
+  const packet = Packet.deserializeIlpPayment(Buffer.from(transfer.ilp, 'base64'))
+  if (packet.account.startsWith(prefix)) {
+    if (transfer.amount > packet.amount) {
+      return {
+        peer: 'xrp',
+        transfer: {
+          id: uuid(),
+          ledger: prefix,
+          from: prefix + process.env.XRP_ADDRESS,
+          to: packet.account,
+          amount: packet.amount,
+          executionCondition: transfer.executionCondition,
+          expiresAt: new Date(new Date(transfer.expiresAt).getTime() - 10000).toISOString(),
+          ilp: transfer.ilp,
+          noteToSelf: {}
+        }
+      }
+    } else {
+      console.log('more money needed', transfer, packet)
+    }
+  } else {
+    console.log('wrong network', packet.account)
+  }
+}
+
+for (let peer in plugins) {
+  plugins[peer].connect()
+
+  plugins[peer].on('incoming_prepare', (transfer) => {
+    console.log('incoming prepare!')
+    console.log('incoming prepare!', transfer)
+    const nextHop = getNextHop(transfer)
+    plugins[nextHop.peer].sendTransfer(nextHop.transfer)
+    kv.set(nextHop.transfer.id, {
+      id: transfer.id,
+      peer
+    })
+  })
+
+  plugins[peer].on('outgoing_fulfill', (transfer, fulfillment) => {
+    console.log('outgoing fulfill!')
+    console.log('outgoing fulfill!', transfer, fulfillment)
+    const data = kv.get(transfer.id)
+    console.log('got data', data, transfer.id, kv.store)
+    plugins[data.peer].fulfillCondition(data.id, fulfillment)
+  })
+}
+
+// needed for heroku web process deploy:
+require('http').createServer((req, res) => { res.end('nothing to see here') }).listen(process.env.PORT)
+```
+
+It is built on top of the [LedgerPluginInterface](https://interledger.org/rfcs/0004-ledger-plugin-interface) and whenever it detects an `incoming_prepare` event, it triggers a forward `sendTransfer`. Then when `outgoing_fulfill` is triggered, it passes back that fulfillment using the `fulfillCondition` method.
+
+As you can see, it uses a key-value store to remember where a previously forwarded transfer came from, so it can send the fulfillment back in the right direction (this code assumes the connector is single-threaded).
+
+To build a more interesting connector, we will need to connect at least one more ledger. More coming soon!
