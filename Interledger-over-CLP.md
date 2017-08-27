@@ -21,14 +21,16 @@ For two nodes in the testnet-of-testnets to become connected, 'master' and 'slav
 
 The WebSocket URL is unique and secret, and the slave should only connect to it with one client at a time. The balance of the CLP connection starts at zero. The way to value of one ledger unit is fully controlled and determined by the master, as is the ledger prefix and the account names on there of both the master itself, and the slave. This effectively means the master is always right in case of disputes, and the slave takes a risk when depositing balance into the CLP trustline (payment-to-self), or fulfilling payments on there that arrive from elsewhere.
 
-The master node can also announce on-ledger addresses which the slave can use to initiate Interledger payments directly from a blockchain wallet (see Vouch protocol below).
+Both nodes can now announce their on-ledger addresses which the other node can use to initiate Interledger payments directly from a blockchain wallet (see Vouch protocol below).
 
 
 # Balance
 The `"balance"` protocol defines two packets: 'get balance request' (which travels inside a CLP `Message`) and 'get balance response' (which travels inside a CLP `Response`). The 'get balance request' packet is a single byte with a value of `0x01`. The 'get balance response' packet is 10 byte, the first of which has value `0x02`, the second has value `0x08`, and the remaining 8 represent the balance as a big-endian unsigned 64-bit integer.
 
 # Routing
-The `"routing"` protocol defines one route broadcast packet, which is an [`ilp-connector@7e4189d` routing update](https://github.com/interledgerjs/ilp-connector/blob/7e4189de27640e02de336331ff6c4f6a617a6fed/schemas/RoutingUpdate.json), encoded as a [utf-8 JSON](https://tools.ietf.org/html/rfc7159) document. CLP defines each protocol data entry as a variable-length octet string; in this case, that octet string can directly be interpreted as the UTF-8 bytes of the JSON document. A routing update can be responded to with an `Ack` or an `Error`. Even when the other node responds with an `Ack`, there is no guarantee that the routes that were announce will become routable, as this depends not only on the direct peer, but also on other nodes in the network.
+The `"routing"` protocol defines one route broadcast packet, which is an [`ilp-connector@7e4189d` routing update](https://github.com/interledgerjs/ilp-connector/blob/7e4189de27640e02de336331ff6c4f6a617a6fed/schemas/RoutingUpdate.json), encoded as a [utf-8 JSON](https://tools.ietf.org/html/rfc7159) document. CLP defines each protocol data entry as a variable-length octet string; in this case, that octet string can directly be interpreted as the UTF-8 bytes of the JSON document. A routing update can be responded to with an `Ack` or an `Error`.
+
+Note that, although it is originally the master node who assigns an Interledger address (ledger prefix + account) to the slave, route broadcasts allow the slave to announce their own preferred Interledger address. Even when the other node responds with an `Ack`, there is no guarantee that the routes that were announce will become routable, as this depends not only on the direct peer, but also on other nodes in the network.
 
 # Vouch
 The vouch protocol is used to allow a node to initiate an Interledger payment directly from a blockchain wallet, without going through the CLP trustline. To vouch for your on-chain wallets, send a 'vouch for' sequence, which is an OER sequence containing the byte `0x01` followed by the wallet's Interledger address as a utf-8 variable-length octetstring.
