@@ -13,7 +13,7 @@ The Common Ledger Protocol (CLP), in its current form, is a simple binary protoc
 * The exact format is [CLP as defined in interledger rfcs version `8b65d63`](https://github.com/interledger/rfcs/blob/8b65d63e3aeaadeeb40ca5d2c86722eadf11ab77/asn1/CommonLedgerProtocol.asn), encoded in [OER](http://www.itu.int/rec/T-REC-X.696-201508-I), transmitted over [WebSockets](https://tools.ietf.org/html/rfc6455). The reason to use WebSockets instead of TLS sockets is that WebSockets implement message frames (data comes in readily sliced into messages, rather than as a continuous slur of unsliced data). A secondary reason is that it also aligns better with what certain client-side web clients like [Butterfly](https://github.com/emschwartz/ilp-butterfly) may use when implementing CLP, since TLS is not directly accessible from in-browser JavaScript code.
 * On top of CLP, higher-level protocol data defines what information or action is requested in a `Message` or `Prepare` request call. One important such protocol is of course `"ilp"`, [as defined in interledger rfcs version `8b65d63`](https://github.com/interledger/rfcs/blob/8b65d63e3aeaadeeb40ca5d2c86722eadf11ab77/asn1/InterledgerPacket.asn).
 * Other protocols which version 1 of the testnet-of-testnets uses on top of CLP include `"balance"`,
- `"routing"`, and `"vouch"`.
+ `"ccp"`, and `"vouch"`.
 
 # Setup
 
@@ -27,8 +27,8 @@ Both nodes can now announce their on-ledger addresses which the other node can u
 # Balance
 The `"balance"` protocol defines two packets: 'get balance request' (which travels inside a CLP `Message` from slave to master) and 'get balance response' (which travels inside a CLP `Response` from master to slave). The 'get balance request' packet is a single byte with a value of `0x01`. The 'get balance response' packet is 10 byte, the first of which has value `0x02`, the second has value `0x08`, and the remaining 8 represent the balance as a big-endian unsigned 64-bit integer.
 
-# Routing
-The `"routing"` protocol defines one route broadcast packet, which is an [`ilp-connector@7e4189d` routing update](https://github.com/interledgerjs/ilp-connector/blob/7e4189de27640e02de336331ff6c4f6a617a6fed/schemas/RoutingUpdate.json), encoded as a [utf-8 JSON](https://tools.ietf.org/html/rfc7159) document. CLP defines each protocol data entry as a variable-length octet string; in this case, that octet string can directly be interpreted as the UTF-8 bytes of the JSON document. A routing update can be responded to with an `Ack` or an `Error`.
+# ccp (route broadcasts)
+The `"ccp"` protocol defines one route broadcast packet, which is an [`ilp-connector@7e4189d` routing update](https://github.com/interledgerjs/ilp-connector/blob/7e4189de27640e02de336331ff6c4f6a617a6fed/schemas/RoutingUpdate.json), encoded as a [utf-8 JSON](https://tools.ietf.org/html/rfc7159) document. CLP defines each protocol data entry as a variable-length octet string; in this case, that octet string can directly be interpreted as the UTF-8 bytes of the JSON document. A routing update can be responded to with an `Ack` or an `Error`.
 
 Note that, although it is originally the master node who assigns an Interledger address (ledger prefix + account) to the slave, route broadcasts allow the slave to announce their own preferred Interledger address. Even when the other node responds with an `Ack`, there is no guarantee that the routes that were announce will become routable, as this depends not only on the direct peer, but also on other nodes in the network.
 
