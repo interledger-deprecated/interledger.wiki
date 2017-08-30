@@ -61,7 +61,7 @@ The length prefix is defined in section 8.6 of the [OER spec](http://www.itu.int
 Note that, although it is originally the master node who assigns an Interledger address (ledger prefix + account) to the slave, route broadcasts allow the slave to announce their own preferred Interledger address. Even when the other node responds with an `Ack`, there is no guarantee that the routes that were announce will become routable, as this depends not only on the direct peer, but also on other nodes in the network.
 
 ## Request full table
-The 'request full table' packet consist of one byte, with value 2, and can only travel on a CLP request. It expects a CLP response carrying a 'routes' packet.
+The 'request full table' packet consist of one byte, with value 1, and can only travel on a CLP request. It expects a CLP response carrying a 'routes' packet.
 
 # Vouch
 The vouch protocol is used to allow a node to initiate an Interledger payment directly from a blockchain wallet, without going through the CLP trustline. To vouch for your on-chain wallets, send a 'vouch for' sequence, which is an OER sequence containing the byte `0x01` followed by the wallet's Interledger address as a utf-8 variable-length octetstring.
