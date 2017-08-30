@@ -39,20 +39,17 @@ The `"balance"` protocol defines two packets: 'get balance request' (which trave
 The `"ccp"` protocol defines two packets:
 
 ## Routes
-A 'routes' packet starts with a byte of value 0, followed by an [`ilp-connector@7e4189d` routing update](https://github.com/interledgerjs/ilp-connector/blob/7e4189de27640e02de336331ff6c4f6a617a6fed/schemas/RoutingUpdate.json), encoded as a length-prefixed [utf-8 JSON](https://tools.ietf.org/html/rfc7159) document. Example of the JSON part of a routing update:
+A 'routes' packet starts with a byte of value 0, followed by a relaxed variation on the [`ilp-connector@7e4189d` routing update](https://github.com/interledgerjs/ilp-connector/blob/7e4189de27640e02de336331ff6c4f6a617a6fed/schemas/RoutingUpdate.json), encoded as a length-prefixed [utf-8 JSON](https://tools.ietf.org/html/rfc7159) document. Example of the JSON part of a routing update:
 
 ```js
 {
   "new_routes": [ {
-    "source_ledger": "peer.me.",
     "destination_ledger": "g.ledger.",
-    "points": "AAAAAAAAAAAAAAAAAAAAAP////////////////////8=",
-    "min_message_window": 1,
-    "paths": [ [] ],
-    "source_account": "peer.me.P74ZwUNQr3QFK7UjCU4Is9ZuWUHtMqIuA"
+    "points": "AAAAAAAAAAAAAAAAAAAAAP////////////////////8="
   } ],
-  "hold_down_time": 600000,
-  "unreachable_through_me": []
+  "unreachable_through_me": [
+    "g.some-deprecated-ledger."
+  ]
 }
 ```
 
