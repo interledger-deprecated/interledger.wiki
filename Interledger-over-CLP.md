@@ -36,7 +36,23 @@ The `"info"` protocol defines two packets: 'get info' (which travels inside a CL
 The `"balance"` protocol defines two packets: 'get balance request' (which travels inside a CLP `Message` from slave to master) and 'get balance response' (which travels inside a CLP `Response` from master to slave). The 'get balance request' packet is a single byte with a value of `0x01`. The 'get balance response' packet is 10 byte, the first of which has value `0x02`, the second has value `0x08`, and the remaining 8 represent the balance as a big-endian unsigned 64-bit integer.
 
 # ccp (route broadcasts)
-The `"ccp"` protocol defines one route broadcast packet, which is an [`ilp-connector@7e4189d` routing update](https://github.com/interledgerjs/ilp-connector/blob/7e4189de27640e02de336331ff6c4f6a617a6fed/schemas/RoutingUpdate.json), encoded as a length-prefixed [utf-8 JSON](https://tools.ietf.org/html/rfc7159) document. The length prefix is defined in section 8.6 of the [OER spec](http://www.itu.int/rec/T-REC-X.696-201508-I). A routing update can be responded to with an `Ack` or an `Error`.
+The `"ccp"` protocol defines one route broadcast packet, which is an [`ilp-connector@7e4189d` routing update](https://github.com/interledgerjs/ilp-connector/blob/7e4189de27640e02de336331ff6c4f6a617a6fed/schemas/RoutingUpdate.json), encoded as a length-prefixed [utf-8 JSON](https://tools.ietf.org/html/rfc7159) document. Example of a routing update:
+
+```js
+{
+  "new_routes": [ {
+    "source_ledger": "peer.me.",
+    "destination_ledger": "g.ledger.",
+    "points": "AAAAAAAAAAAAAAAAAAAAAP////////////////////8=",
+    "min_message_window": 1,
+    "paths": [ [] ],
+    "source_account": "peer.me.P74ZwUNQr3QFK7UjCU4Is9ZuWUHtMqIuA"
+  } ],
+  "hold_down_time": 600000,
+  "unreachable_through_me": []
+}
+```
+ The length prefix is defined in section 8.6 of the [OER spec](http://www.itu.int/rec/T-REC-X.696-201508-I). A routing update can be responded to with an `Ack` or an `Error`.
 
 Note that, although it is originally the master node who assigns an Interledger address (ledger prefix + account) to the slave, route broadcasts allow the slave to announce their own preferred Interledger address. Even when the other node responds with an `Ack`, there is no guarantee that the routes that were announce will become routable, as this depends not only on the direct peer, but also on other nodes in the network.
 
