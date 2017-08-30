@@ -56,9 +56,7 @@ A 'routes' packet starts with a byte of value 0, followed by an [`ilp-connector@
 }
 ```
 
-The length prefix is defined in section 8.6 of the [OER spec](http://www.itu.int/rec/T-REC-X.696-201508-I). A routing update can be responded to with an `Ack` or an `Error`.
-
-A 'routes' packet can travel on a CLP request (inviting an 'Ack' response), or on a CLP response, when responding to a 'request full table' request (see below).
+The length prefix is defined in section 8.6 of the [OER spec](http://www.itu.int/rec/T-REC-X.696-201508-I). A CLP `Message` containing a 'routes' packet in its 'ccp' protocolData entry can be responded to with an `Ack` or an `Error`. Note that 'routes' packets can also appear in a CLP `Response`, namely when responding to a 'request full table' request (see below).
 
 Note that, although it is originally the master node who assigns an Interledger address (ledger prefix + account) to the slave, route broadcasts allow the slave to announce their own preferred Interledger address. Even when the other node responds with an `Ack`, there is no guarantee that the routes that were announce will become routable, as this depends not only on the direct peer, but also on other nodes in the network.
 
