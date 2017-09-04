@@ -4,11 +4,18 @@ Interledger is a protocol that connects ledgers to each other, making them inter
 
 The Interledger Testnet-of-Testnets ("IToT") is still under construction, but you can follow its development here. Once this information is more mature, it will move to a more permanent location, and a hyperlink will be left behind at this URL.
 
-* First step: [Interledger over XRP](Interledger-over-XRP)
+# First step: Set up an ILP node on your laptop
+* make sure you have node installed (you can easily install it using http://nvm.sh)
+* Install the testnet connector from https://github.com/michielbdejong/ilp-node
+* Run a server on your laptop, listening for insecure WebSocket connections to localhost:8000.
+* Run the 'flood' script from the readme of ilp-node, to send CLP to CLP payments on localhost
+* You should see it can do around 3000 payments per second.
 
-* Second step: [Interledger over ETH](Interledger-over-ETH)
+# Second step: Connect an XRP testnet wallet
+* Get your XRP credentials from https://ripple.com/build/ripple-test-net/
+* Edit `config/xrp.js` in your local checkout of ilp-node
+* Use the flood script to send XRP to CLP, CLP to XRP, and XRP to XRP payments
+* You should see it can do around 0.3 payments per second if one or both of the hops go over the XRP testnet
 
-
-## Third step: Interledger from XRP to ETH and back
-
-The obvious next step is to deploy a connector that supports both XRP and ETH. This is something we're working on this week. Further updates soon!
+# Third step: Connect to Amundsen
+* Run `node scripts/genSecrets.js wss://amundsen.herokuapp.com` to switch your `config/clp.js` file from two local CLP accounts to two CLP accounts at the Heroku-hosted 'Amundsen' testnet connector.
