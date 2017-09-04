@@ -7,7 +7,7 @@ The Interledger Testnet-of-Testnets ("IToT") is still under construction, but yo
 # First step: Set up an ILP node on your laptop
 * make sure you have node installed (you can easily install it using http://nvm.sh)
 * Install the testnet connector from https://github.com/michielbdejong/ilp-node
-* Run a server on your laptop, listening for insecure WebSocket connections to localhost:8000.
+* Follow the testnet connector's readme instructions to run a server on your laptop (it will listen for insecure WebSocket connections to localhost:8000).
 * Run the 'flood' script from the readme of ilp-node, to send CLP to CLP payments on localhost
 * You should see it can do around 3000 payments per second.
 
