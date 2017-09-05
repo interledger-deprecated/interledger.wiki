@@ -13,7 +13,7 @@ The Common Ledger Protocol (CLP), in its current form, is a simple binary protoc
 * The exact format is [CLP as defined in interledger rfcs version `8b65d63`](https://github.com/interledger/rfcs/blob/8b65d63e3aeaadeeb40ca5d2c86722eadf11ab77/asn1/CommonLedgerProtocol.asn), encoded in [OER](http://www.itu.int/rec/T-REC-X.696-201508-I), transmitted over [WebSockets](https://tools.ietf.org/html/rfc6455). The reason to use WebSockets instead of TLS sockets is that WebSockets implement message frames (data comes in readily sliced into messages, rather than as a continuous slur of unsliced data). A secondary reason is that it also aligns better with what certain client-side web clients like [Butterfly](https://github.com/emschwartz/ilp-butterfly) may use when implementing CLP, since TLS is not directly accessible from in-browser JavaScript code.
 * On top of CLP, higher-level protocol data defines what information or action is requested in a `Message` or `Prepare` request call. One important such protocol is of course `"ilp"`, [as defined in interledger rfcs version `8b65d63`](https://github.com/interledger/rfcs/blob/8b65d63e3aeaadeeb40ca5d2c86722eadf11ab77/asn1/InterledgerPacket.asn).
 * The other protocols which version 1 of the testnet-of-testnets uses on top of CLP are `"info"`, `"balance"`,
- `"ccp"`, and `"vouch"`.
+ `"ccp"`, `"vouch"`, and `"paychan"`.
 
 # Setup
 
@@ -70,3 +70,15 @@ If an Interledger payment is attached to a conditional on-ledger transfer from t
 Note that this violates the design of CLP because this message would use the 'unconditional paid request' with a negative amount, if that request type would exist in CLP, but the current trustline balance can still be determined at any time by adding up all fulfilled CLP transfers in both directions, and all vouch protocol rollbacks in both directions.
 
 Also note that the amount in the 'roll back' sequence can be determined by the peer (the fulfilling party), and there is no way to announce this amount in a quote request response. The node who sent the failed payment (the preparing party) can respond to a 'roll back' message with either `Ack` or `Error`, and it is ultimately the master who authoritatively keeps track of the balance. Future versions of the testnet-of-testnets may include machine-assisted dispute resolution, which would effectively give both the slave and the master a say in what the current trustline balance is, thus removing one of the two ways in which slaves differ from masters (the other difference being WebSocket server vs. WebSocket client).
+
+# Paychan
+
+With the `"paychan"` side-protocol you can send a payment channel claim to your peer. Like the 'roll back' sequence from the `"vouch"` protocol, this is sent on top of a `Message` CLP packet, even though it affects the CLP balance. The first byte of a `"paychan"` sequence is 0 for the 'send claim' call type, the rest is a length-prefixed octetstring containing a utf-8 JSON document, followed by a UInt64 amount. If the message is sent by the master, or the master responds to it with an `Ack`, the trustline balance is silently updated by that amount in favor of the sender. The JSON document represents an object with the following fields:
+* ledger (always `'XRP'`)
+* conditional (always `false`) 
+* biDirectional (always `false`)
+* publicKey (see https://github.com/ripple/ilp-plugin-xrp-paychan/blob/cec6cb8/src/lib/outgoing-channel.js#L59)
+* claimMessage (see https://github.com/ripple/ilp-plugin-xrp-paychan/blob/cec6cb8/src/util/encode.js)
+* signature (hex string, see https://github.com/ripple/ilp-plugin-xrp-paychan/blob/cec6cb8/src/lib/outgoing-channel.js#L119-L122)
+
+The signature should be correct, the channel needs to exist on the XRP testnet, and the amount of the claim should not exceed the channel maximum. If the slave sends a claim to the master, and these criteria are not met, the master should respond with an `Error` instead of with an `Ack`.
