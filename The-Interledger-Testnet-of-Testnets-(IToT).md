@@ -21,3 +21,6 @@ The Interledger Testnet-of-Testnets ("IToT") is still under construction, but yo
 
 # Third step: Connect to Amundsen
 * Run `node scripts/genSecrets.js wss://amundsen.herokuapp.com` to switch your `config/clp.js` file from two local CLP accounts to two CLP accounts at the Heroku-hosted 'Amundsen' testnet connector.
+
+# Fourth step: Connect to Ethereum Rinkeby
+* Follow the instructions on https://github.com/interledger/interledger/wiki/Interledger-over-ETH
