@@ -149,9 +149,16 @@ true
 > eth.sendTransaction({from: eth.accounts[0], to: eth.accounts[1], value: web3.toWei(0.001, "ether")})
 "0x1be76a1c8d29ef9f0d052aaf7b80f58856ec3b78174219c914fc6e6b7ff10b61"
 > eth.accounts.map(function (account) { return web3.fromWei(eth.getBalance(account), "ether") })
-[3, 0, 0]
+[3, 0]
 > exit
 ```
+
+If you now look at the docker logs of your Rinkeby node, you should see a line where it submitted your transaction to the network:
+```sh
+INFO [09-07|07:00:48] Submitted transaction                    fullhash=0x1be76a1c8d29ef9f0d052aaf7b80f58856ec3b78174219c914fc6e6b7ff10b61 recipient=0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C
+```
+and then you once it's mined, you should be able to see your transaction appear on etherscan:
+https://rinkeby.etherscan.io/address/0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C
 
 From the host, make sure you have node version 7 or up installed, or on MacOS, from inside the ubuntu container you created:
 ```sh
