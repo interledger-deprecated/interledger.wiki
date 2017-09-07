@@ -141,7 +141,13 @@ From the host:
 ```sh
 docker run -it --net=host geth-$NETWORK geth attach http://localhost:8545
 > personal.unlockAccount('0x534B76F8528E5458EA58589426745D9FBCD794ED', 'jai1uNgee2shaikeepai7ca0chahQu7eilah5boo')
+true
 > personal.unlockAccount('0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C', 'AhbeiQuie0ohshohshaa6kaew9mohMie1me9job3')
+true
+> eth.accounts
+["0x534B76F8528E5458EA58589426745D9FBCD794ED", "0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C"]
+> eth.sendTransaction({from: eth.accounts[0], to: eth.accounts[1], value: web3.toWei(0.001, "ether")})
+"0x1be76a1c8d29ef9f0d052aaf7b80f58856ec3b78174219c914fc6e6b7ff10b61"
 > exit
 ```
 
