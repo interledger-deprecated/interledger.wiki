@@ -160,6 +160,12 @@ INFO [09-07|07:00:48] Submitted transaction                    fullhash=0x1be76a
 and then you once it's mined, you should be able to see your transaction appear on etherscan:
 https://rinkeby.etherscan.io/address/0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C
 
+If the balance on your Rinkeby node isn't updated then it's probably because it is successfully submitting transactions, but downloading blocks has stopped. In this case, check in the logs what the last downloaded block is, and whether you see new blocks coming in. Probably the last downloaded block is older than the one where etherscan says your transaction was included in. You can restart your Rinkeby node using `docker restart $CONTAINER; docker logs -f $CONTAINER` to fix this. Now, when you check:
+```js
+> eth.accounts.map(function (account) { return [account, web3.fromWei(eth.getBalance(account), "ether")] })
+[["0x534B76F8528E5458EA58589426745D9FBCD794ED", 2.99834], ["0xB8EB3E2A6C5E41C27FE92ED28306590EA99CF13C", 0.001]]
+```
+
 From the host, make sure you have node version 7 or up installed, or on MacOS, from inside the ubuntu container you created:
 ```sh
 npm install crypto ilp-packet uuid https://github.com/interledgerjs/ilp-plugin-ethereum.git#mj-dev
