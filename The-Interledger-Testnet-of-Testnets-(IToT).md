@@ -4,6 +4,10 @@ Interledger is a protocol that connects ledgers to each other, making them inter
 
 The Interledger Testnet-of-Testnets ("IToT") is still under construction, but you can follow its development here. Once this information is more mature, it will move to a more permanent location, and a hyperlink will be left behind at this URL.
 
+# Before you start:
+* connect to https://gitter.im/interledger/testnet-of-testnets . We're here to help, and the testnet of testnets is still a work in progress, so you'll probably need our help soon.
+* we love hearing from people like you, so even if you don't need help, just come and say Hi! :)
+
 # First step: Set up an ILP node on your laptop
 * make sure you have node installed (you can easily install it using http://nvm.sh)
 * Install the testnet connector from https://github.com/michielbdejong/ilp-node
@@ -24,3 +28,10 @@ The Interledger Testnet-of-Testnets ("IToT") is still under construction, but yo
 
 # Fourth step: Connect to Ethereum Rinkeby
 * Follow the instructions on https://github.com/interledger/interledger/wiki/Interledger-over-ETH
+
+# Fifth step: Up to you!
+* We have a list of open issues on https://github.com/michielbdejong/ilp-node/issues but that's by no means an exhaustive list.
+* We can experiment with the Routing protocol
+* We can connect more testnets
+* We can do benchmark tests and improve transaction speed
+* We can experiment with exchange rates, rollback, whatever you find interesting! :)
