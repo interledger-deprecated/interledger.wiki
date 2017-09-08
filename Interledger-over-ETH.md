@@ -11,9 +11,6 @@ RUN apt-get update
 RUN apt-get install -y ethereum wget git vim
 RUN wget https://www.rinkeby.io/rinkeby.json
 RUN geth --datadir=$HOME/.rinkeby init rinkeby.json
-RUN wget https://dl.dropboxusercontent.com/u/4270001/testnet_genesis.json
-RUN mv testnet_genesis.json ropsten.json
-RUN geth --datadir=$HOME/.ropsten init ropsten.json
 EXPOSE 8545
 EXPOSE 30303
 EXPOSE 30303/udp
@@ -33,10 +30,6 @@ docker logs -f $CONTAINER
 > INFO [07-27|12:16:14] Imported new block headers               count=2048 elapsed=2.468s    number=104768 hash=c839e8…e23ba4 ignored=0
 > ...
 ```
-
-If it's not syncing (no 'INFO' log lines show up), try connecting to Ropsten instead, as follows:
-* edit the Dockerfile to comment out the CMD line for Rinkeby full node, and to uncomment the CMD line for Ropsten full node.
-* repeat the exact same steps as above, except for the first command, which should this time be `export NETWORK=ropsten`.
 
 Once the 'number' is in those logs is equal to the current 'Best Block' on https://www.rinkeby.io/ or the highest block number you see on https://rinkeby.etherscan.io/, your node is in sync with the network. You can then generate your two wallets (one for sending, one for receiving):
 
