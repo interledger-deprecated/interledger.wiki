@@ -29,3 +29,20 @@ $ node ./node_modules/ilp-node/scripts/flood.js 10000 clp clp
 * You should see it can do around 3000 payments per second.
 
 FIXME: https://github.com/michielbdejong/ilp-node/issues/30
+
+# What just happened?
+
+* The command in the first screen starts an Interledger connector. It listens for insecure WebSockets on `ws://localhost:8000`.
+* The command in the second screen creates an Interledger sender and an Interledger receiver. Both connect to the connector, as WebSocket clients.
+* Then, the receiver queries the connector to find out its Interledger address.
+* The receiver passes its address to the sender, who then sends 10,000 'PREPARE' messages to the connector.
+* The connector recognized the destination address as the receiver's, and forwards the payments by creating another 10,000 prepared transfers.
+* The receiver fulfills its incoming transfers using the fulfillments which it shares with the sender in the script in the second screen.
+* The connector relays these fulfillments back to the sender.
+
+# Interledger chaining
+
+What's interesting is to compare one of the connector-to-receiver ("outgoing") transfers to the sender-to-connector ("incoming") transfer which it corresponds to; together, the two _ledger transfers_ form one _interledger payment_:
+* it will have the same executionCondition (so that a fulfillment for the outgoing transfer will always be useful as the fulfillment of, also, the incoming transfer)
+* it will have an amount that is worth at most as much as the incoming transfer's amount (otherwise the connector loses money in the deal)
+* its timeout will be a little bit before the incoming transfer's timeout (so that the connector still has time to fulfill the incoming transfer if the outgoing transfer is fulfilled just-in-time)
