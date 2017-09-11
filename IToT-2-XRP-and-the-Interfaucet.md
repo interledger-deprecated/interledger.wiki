@@ -8,6 +8,10 @@
 
 FIXME: see https://github.com/michielbdejong/ilp-node/issues/31
 
+# Rollback
+
+TODO: show how CLP balance decreases whenever your on-ledger transfer is rejected.
+
 # Next
 
 Although you now made a payment over the XRP testnet ledger, it was still a payment from yourself to yourself. It would be more interesting to connect the Interledger testnet of testnets, and interact with other users there. In the next tutorial, you'll connect to the Amundsen IToT bootstrap node, and learn how to set up an IToT node yourself.
