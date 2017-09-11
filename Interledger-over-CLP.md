@@ -3,9 +3,8 @@ This wiki-page defines version 1 of the testnet-of-testnets, from the point of v
 # Versioning
 Currently, this first version is the only version. Starting October 2017, testnet nodes need to support two versions. A new one will be added twice a year, on 1 January and on 1 July. So the release schedule looks as follows:
 
-+---------+-----------+-----------+-----------+-----------+-----------+
 | Version | 2017-Q3/4 | 2018-Q1/2 | 2018-Q3/4 | 2019-Q1/2 | 2019-Q3/4 |
-+---------+-----------+-----------+-----------+-----------+-----------+
+|---------|-----------|-----------|-----------|-----------|-----------|
 |    1    | live *)   | live      |           |           |           |
 |    2    | dev **)   | live      | live      |           |           |
 |    3    | spec      | dev       | live      | live      |           |
@@ -13,20 +12,20 @@ Currently, this first version is the only version. Starting October 2017, testne
 |    5    |           |           | spec      | dev       | live      |
 |    6    |           |           |           | spec      | dev       |
 |    7    |           |           |           |           | spec      |
-+---------+-----------+-----------+-----------+-----------+-----------+
 
 *) Version 1 'spec' was ready in August 2017, and 'dev' is planned to be ready in October 2017, so 'live' phase of this version will only be 8 months, instead of 12.
+
 **) Version 2 'spec' is planned to be ready in October 2017, so 'dev' phase of this version will only be 2 months, instead of 6.
 
 The three phases of a version are 'spec', 'dev', and 'live', and this is what they mean:
 
 ## spec phase
 
-Changes to CLP and to protocols on top of CLP are discussed in https://github.com/interledger/rfcs. Whatever is in master at the end of the phase, will be the result of the spec phase.
+Changes to CLP and to protocols on top of CLP are discussed in https://github.com/interledger/rfcs. Whatever is in master at the end of the phase, will be used on this wiki page, as the result of the spec phase. For instance, for version 1, CLP version [`8b65d63`](https://github.com/interledger/rfcs/blob/8b65d63e3aeaadeeb40ca5d2c86722eadf11ab77/asn1/InterledgerPacket.asn) from the rfcs repo was used.
 
 ## dev phase
 
-Implementors now have six months to add support for the new version. If ambiguities are discovered in the spec, they are clarified during the dev phase. Software versions with support for the new spec version can already be published during this phase.
+Once the spec has been frozen, implementors have six months to add support for the new version. If ambiguities are discovered in the spec, they are clarified during the dev phase. Software versions with support for the new spec version can already be published during this phase.
 
 ## live phase
 
