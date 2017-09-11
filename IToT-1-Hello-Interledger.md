@@ -46,3 +46,7 @@ What's interesting is to compare one of the connector-to-receiver ("outgoing") t
 * it will have the same executionCondition (so that a fulfillment for the outgoing transfer will always be useful as the fulfillment of, also, the incoming transfer)
 * it will have an amount that is worth at most as much as the incoming transfer's amount (otherwise the connector loses money in the deal)
 * its timeout will be a little bit before the incoming transfer's timeout (so that the connector still has time to fulfill the incoming transfer if the outgoing transfer is fulfilled just-in-time)
+
+# Next
+
+This little example showed an Interledger payment that stays within your laptop. In the next tutorial, we'll make one that goes over the XRP ledger.
