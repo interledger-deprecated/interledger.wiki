@@ -1,5 +1,37 @@
 This wiki-page defines version 1 of the testnet-of-testnets, from the point of view of messages exchanged on the wire. It does not describe the part of the interaction which goes via one of the blockchain testnets, only the direct node-to-node communication.
 
+# Versioning
+Currently, this first version is the only version. Starting October 2017, testnet nodes need to support two versions. A new one will be added twice a year, on 1 January and on 1 July. So the release schedule looks as follows:
+
++---------+-----------+-----------+-----------+-----------+-----------+
+| Version | 2017-Q3/4 | 2018-Q1/2 | 2018-Q3/4 | 2019-Q1/2 | 2019-Q3/4 |
++---------+-----------+-----------+-----------+-----------+-----------+
+|    1    | live *)   | live      |           |           |           |
+|    2    | dev **)   | live      | live      |           |           |
+|    3    | spec      | dev       | live      | live      |           |
+|    4    |           | spec      | dev       | live      | live      |
+|    5    |           |           | spec      | dev       | live      |
+|    6    |           |           |           | spec      | dev       |
+|    7    |           |           |           |           | spec      |
++---------+-----------+-----------+-----------+-----------+-----------+
+
+*) Version 1 'spec' was ready in August 2017, and 'dev' is planned to be ready in October 2017, so 'live' phase of this version will only be 8 months, instead of 12.
+**) Version 2 'spec' is planned to be ready in October 2017, so 'dev' phase of this version will only be 2 months, instead of 6.
+
+The three phases of a version are 'spec', 'dev', and 'live', and this is what they mean:
+
+## spec phase
+
+Changes to CLP and to protocols on top of CLP are discussed in https://github.com/interledger/rfcs. Whatever is in master at the end of the phase, will be the result of the spec phase.
+
+## dev phase
+
+Implementors now have six months to add support for the new version. If ambiguities are discovered in the spec, they are clarified during the dev phase. Software versions with support for the new spec version can already be published during this phase.
+
+## live phase
+
+Testnet nodes have six months to update their live deployed testnet nodes to a software version that supports the new spec version. If bugs are found during this phase, they are fixed, even if they represent a breaking change. This means it's useful to know both the spec version and the software product and version of your peer's end-point, so that you can support connecting to buggy software. If ambiguities in the spec are discovered, then the spec is adapted to whatever was implemented.
+
 # CLP
 
 The Common Ledger Protocol (CLP), in its current form, is a simple binary protocol which supports unpaid and conditionally paid requests. These can be requests for information, or requests for action. The payment is denominated in abstract "ledger base units", and it's up to higher-level protocols to peg those to a well-known unit of value, or otherwise add semantics to them. The Common Ledger Protocol defines a number of calls (4 request calls and 3 response calls), and its rules are as follows:
@@ -19,11 +51,11 @@ The Common Ledger Protocol (CLP), in its current form, is a simple binary protoc
 
 For two nodes in the testnet-of-testnets to become connected, 'master' and 'slave' roles need to be assigned. Generally, when a node newly enters the network, the pre-existing (listed) node is automatically assigned the 'master' role, hosting a WebSocket server, and the newcomer plays the 'slave' role, connecting with a WebSocket client. If two already connected nodes want to add a direct peering relationship, they need to pick who will be the master and who will be the slave [pro tip: use [Chwazi](https://play.google.com/store/apps/details?id=com.tendadigital.chwaziApp&hl=en) for this. ;) ].
 
-The 'slave' node needs to somehow obtain a CLP WebSocket `HOSTNAME` and a `PORT (default: 443) from the 'master' node. The master node should be listening for secure WebSocket connections on that hostname and port, and then slave should do the following:
+The 'slave' node needs to somehow obtain a CLP WebSocket `BASE_URL` (starting with `wss://` and without `/` at the end), spec version, and (optionally, for adapting to known bugs) software version, from the 'master' node. The master node should be listening for secure WebSocket connections on that hostname and port, and then slave should do the following:
 
 * Pick a `NAME`. This can be any name that's not in use yet, and should be permitted as a [segment in an ILP address](https://interledger.org/rfcs/0015-ilp-addresses/#address-requirements), so that's a-z, A-Z, 0-9, _, ~, -  (case sensitive).
 * Pick a `TOKEN`. This should be 64 bits (8 bytes) represented in upper case hex string (16 characters 0-9, A-F).
-* Now connect to `wss://${HOSTNAME}:${PORT}/${NAME}/${TOKEN}`.
+* Now connect to `${BASE_URL}/${NAME}/${TOKEN}`.
 
 The WebSocket URL is unique and secret (thanks to the `TOKEN`), and the slave should only connect to it with one client at a time. The master should not allow other simultaneous connections with the same `NAME`, especially if the `TOKEN` does not match the initial one. The balance of the CLP connection starts at zero. The way to value of one ledger unit is fully controlled and determined by the master, as is the ledger prefix and the account names on there of both the master itself, and the slave. This effectively means the master is always right in case of disputes, and the slave takes a risk when depositing balance into the CLP trustline (payment-to-self), or fulfilling payments on there that arrive from elsewhere.
 
