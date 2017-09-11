@@ -1,7 +1,7 @@
 This wiki-page defines version 1 of the testnet-of-testnets, from the point of view of messages exchanged on the wire. It does not describe the part of the interaction which goes via one of the blockchain testnets, only the direct node-to-node communication.
 
 # Versioning
-Currently, this first version is the only version. Starting October 2017, testnet nodes need to support two versions. A new one will be added twice a year, on 1 January and on 1 July. So the release schedule looks as follows:
+Currently, this first version is the only version. Starting October 2017, the second version will be implemented, and testnet nodes need to support version 2 starting January 2018. From then on, each version is live for a year, and a new version will be added twice a year (on 1 January and on 1 July), to create overlapping version updates. So the release schedule looks as follows:
 
 | Version | 2017-Q3/4 | 2018-Q1/2 | 2018-Q3/4 | 2019-Q1/2 | 2019-Q3/4 |
 |---------|-----------|-----------|-----------|-----------|-----------|
