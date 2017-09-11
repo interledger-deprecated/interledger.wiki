@@ -1,12 +1,66 @@
 # Second step: Connect an XRP testnet wallet
-* Get your XRP credentials from https://ripple.com/build/ripple-test-net/
-* Edit `config/xrp.js` in your local checkout of ilp-node
-* Use the flood script to send XRP to CLP, CLP to XRP, and XRP to XRP payments
-* The flood script will use the first entry's address from `config/xrp.js` as the connector address from XRP to anywhere
-* The flood script will vouch for the second and third entry's address over its first and second CLP connection, respectively.
+* Get XRP credentials for three accounts, from https://ripple.com/build/ripple-test-net/
+* Edit `config/server.js`, `config/client1.js` and `config/client2.js` in your local checkout of ilp-node
+* Make sure the 'xrp.connector' of client1 is equal to the 'xrp.address' of the server.
+* Use the flood script to send XRP to CLP, CLP to XRP, and XRP to XRP payments, in one screen:
+```sh
+$ node src/server-from-config-file.js
+started { clp:
+   { listen: 8000,
+     path: '/ilp-node-3/api/v1',
+     name: 'ab833ece33938b2327b0d7ab78a28a39c498c9915e8ab05026d5400f0fa2da34',
+     initialBalancePerPeer: 10000,
+     upstreams: [] },
+  xrp:
+   { secret: 'shvKKDpRGMyKMUVn4EyMqCh9BQoP9',
+     address: 'rhjRdyVNcaTNLXp3rkK4KtjCdUd9YEgrPs',
+     server: 'wss://s.altnet.rippletest.net:51233',
+     prefix: 'test.crypto.xrp.' } }
+```
+and in another screen:
+```sh
+$ node scripts/flood.js 10 clp xrp
+[ '/Users/michiel/.nvm/versions/node/v7.7.1/bin/node',
+  '/Users/michiel/gh/michielbdejong/ilp-node/scripts/flood.js',
+  '10',
+  'clp',
+  'xrp' ]
+flooder open, flooding
+10 transfers took 36368ms, that is 0.27496700395952484 payments per second.
+$ node scripts/flood.js 10 xrp clp
+[ '/Users/michiel/.nvm/versions/node/v7.7.1/bin/node',
+  '/Users/michiel/gh/michielbdejong/ilp-node/scripts/flood.js',
+  '10',
+  'xrp',
+  'clp' ]
+flooder open, flooding
+10 transfers took 34674ms, that is 0.2884005306569764 payments per second.
+^C
+$ node scripts/flood.js 1 xrp xrp
+[ '/Users/michiel/.nvm/versions/node/v7.7.1/bin/node',
+  '/Users/michiel/gh/michielbdejong/ilp-node/scripts/flood.js',
+  '1',
+  'xrp',
+  'xrp' ]
+flooder open, flooding
+could not forward, rejecting
+could not forward, rejecting
+could not forward, rejecting
+could not forward, rejecting
+could not forward, rejecting
+could not forward, rejecting
+could not forward, rejecting
+could not forward, rejecting
+could not forward, rejecting
+could not forward, rejecting
+^C
+```
 * You should see it can do around 0.3 payments per second if one or both of the hops go over the XRP testnet
+* As you can see, xrp -> xrp is currently broken, see https://github.com/michielbdejong/ilp-node/issues/31#issuecomment-328510377
 
-FIXME: see https://github.com/michielbdejong/ilp-node/issues/31
+# What just happened?
+
+TODO: describe vouching and link to https://github.com/interledger/interledger/wiki/Interledger-over-XRP
 
 # Rollback
 
