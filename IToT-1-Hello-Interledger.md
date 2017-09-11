@@ -4,7 +4,28 @@
 
 # First step: Set up an ILP node on your laptop
 * make sure you have node installed (you can easily install it using http://nvm.sh)
-* Install the testnet connector from https://github.com/michielbdejong/ilp-node
-* Follow the testnet connector's readme instructions to run a server on your laptop (it will listen for insecure WebSocket connections to localhost:8000).
-* Run the 'flood' script from the readme of ilp-node, to send CLP to CLP payments on localhost
+* In one screen:
+```sh
+$ npm install ilp-node@3.0.2
+$ node ./node_modules/ilp-node/src/server-from-config-file
+le.challenges[tls-sni-01].loopback should be defined as function (opts, domain, token, cb) { ... } and should prove (by external means) that the ACME server challenge 'tls-sni-01' will succeed
+[le/lib/middleware.js] created middleware
+connect is unlocking: await this.web3.personal.unlockAccount( 0xFA5B9836C46B6559BE750B2F3C12657081FAB858 xidaequeequuu4xah8Ohnoo1Aesumiech6tiay1h
+(node:7236) UnhandledPromiseRejectionWarning: Unhandled promise rejection (rejection id: 2): Error: Invalid JSON RPC response: undefined
+(node:7236) DeprecationWarning: Unhandled promise rejections are deprecated. In the future, promise rejections that are not handled will terminate the Node.js process with a non-zero exit code.
+```
+
+In another:
+```js
+$ node ./node_modules/ilp-node/scripts/flood.js 10000 clp clp
+[ '/Users/michiel/.nvm/versions/node/v7.7.1/bin/node',
+  '/Users/michiel/gh/michielbdejong/ilp-node/scripts/flood.js',
+  '10000',
+  'clp',
+  'clp' ]
+10000 transfers took 3058ms, that is 3270.1111837802487 payments per second.
+```
+
 * You should see it can do around 3000 payments per second.
+
+FIXME: https://github.com/michielbdejong/ilp-node/issues/30
