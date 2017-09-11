@@ -11,7 +11,7 @@ The Interledger Testnet-of-Testnets ("IToT") is still under construction, but yo
 * [IToT 4](https://github.com/interledger/interledger/wiki/IToT-4-Plugins): Plugins
 * [IToT 5](https://github.com/interledger/interledger/wiki/IToT-5-More-ledgers): More Ledgers
 
-# Fifth step: Up to you!
+# Next step: Up to you!
 * We have a list of open issues on https://github.com/michielbdejong/ilp-node/issues but that's by no means an exhaustive list.
 * We can experiment with the Routing protocol
 * We can connect more testnets
