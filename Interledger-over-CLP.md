@@ -31,6 +31,28 @@ Once the spec has been frozen, implementors have six months to add support for t
 
 Testnet nodes have six months to update their live deployed testnet nodes to a software version that supports the new spec version. If bugs are found during this phase, they are fixed, even if they represent a breaking change. This means it's useful to know both the spec version and the software product and version of your peer's end-point, so that you can support connecting to buggy software. If ambiguities in the spec are discovered, then the spec is adapted to whatever was implemented.
 
+## Extensions
+The setup procedure, CLP, and the `ilp`, `info`, `balance` protocols, together from the Interledger Testnet Stack.
+The `ccp`, `vouch`, and `paychan` protocols are extensions. Extensions can be introduced at any time, and can be expanded at any time (adding new call types to one), but no breaking changes are allowed within one Interledger Testnet Stack version.
+
+## Changes between versions 1 and 2
+This document describes version 1 of the Interledger Testnet Stack. Version 2 differs from version 1 in the following ways (note this list is still subject to change, as version 2 has not been frozen yet):
+# Changes to CLP ASN.1
+* The `Ack` call type is removed and the remaining call type id's are decreased by 1 (from 2..7 to 1..6)
+* The `rejectionReason` field of `Reject` is removed
+* For `Message` and `Response`, protocolData is wrapped in a SEQUENCE (this does not affect the OER encoding)
+
+# Changes to CLP usage
+* Never send `Ack`, instead send `Response` with an empty protocol data array. Conversely, when receiving a `Response` with no protocol data, interpret it as an `Ack`.
+* Only send `Error` to report an error at the clp level; to report an error at the protocol level, send `Response` and put the error inside the correct protocol data entry. For instance, to report that a quote request failed, even though the `Message` call containing it was successfully unpacked, send a `Response` with protocolData: { protocolName: 'ilp', contentType: applicationOctetString, data: <IlpError> }`.
+* In a `Reject`, put the `rejectionReason` in the appropriate protocolData entry (probably 'ilp').
+
+# Changes to Setup
+* A new core protocol, 'setup' is added, that has one packet type 'auth', whose data is the TOKEN as a VarOctetString. Note that the bytes in the TOKEN are therefore no longer constrained to URL-allowed ASCII characters. 
+* The `/TOKEN` suffix of the WebSocket URL is removed. Instead, the client needs to send a `Message` containing an 'auth' packet. If the TOKEN is correct, or this is the first time this client connects, the server responds with an empty `Response` packet, by way of acknowledgement. If the TOKEN is incorrect, or none is sent within about 10 seconds of opening the WebSocket connection, the server will close the connection.
+* Servers may pre-populate their list of known clients, i.e. the list of correct (NAME, TOKEN) pairs.
+* Servers may refuse open sign-up, by pretending the TOKEN is incorrect when the NAME is not on the pre-populated list.
+
 # CLP
 
 The Common Ledger Protocol (CLP), in its current form, is a simple binary protocol which supports unpaid and conditionally paid requests. These can be requests for information, or requests for action. The payment is denominated in abstract "ledger base units", and it's up to higher-level protocols to peg those to a well-known unit of value, or otherwise add semantics to them. The Common Ledger Protocol defines a number of calls (4 request calls and 3 response calls), and its rules are as follows:
