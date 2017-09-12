@@ -50,8 +50,8 @@ This document describes version 1 of the Interledger Testnet Stack. Version 2 di
 ## Changes to Setup
 * A new core protocol, 'setup' is added, that has one packet type 'auth', whose data is the TOKEN as a VarOctetString. Note that the bytes in the TOKEN are therefore no longer constrained to URL-allowed ASCII characters. 
 * The `/TOKEN` suffix of the WebSocket URL is removed. Instead, the client needs to send a `Message` containing an 'auth' packet. If the TOKEN is correct, or this is the first time this client connects, the server responds with an empty `Response` packet, by way of acknowledgement. If the TOKEN is incorrect, or none is sent within about 10 seconds of opening the WebSocket connection, the server will close the connection.
-* Servers may pre-populate their list of known clients, i.e. the list of correct (NAME, TOKEN) pairs.
-* Servers may refuse open sign-up, by pretending the TOKEN is incorrect when the NAME is not on the pre-populated list.
+* Servers may put restrictions on the NAME a client chooses, and close the connection if those restrictions are not met. In particular, it can use a whitelist, or require approval from the server admin before the server accepts a new client.
+* Servers may put restrictions on the TOKEN a client chooses, and close the connection if those restrictions are not met. The TOKEN can be derivable from the NAME by some process (e.g. a WebFinger lookup), it can be hard-coded in configuration, it can be agreed out-of-band, etc.
 
 # CLP
 
