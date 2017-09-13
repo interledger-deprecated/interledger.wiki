@@ -1,1 +1,1 @@
-We use [XRP Escrow transactions](https://ripple.com/build/rippleapi/#escrow-creation) to transport Interledger payments over the XRP ledger. See the ['More ledgers'](https://github.com/interledger/interledger/wiki/IToT-4-More-ledgers) tutorial to see this in action!
+We use [XRP Escrow transactions](https://ripple.com/build/rippleapi/#escrow-creation) to transport Interledger payments over the XRP ledger. See the ['Plugins'](https://github.com/interledger/interledger/wiki/IToT-4-Plugins) tutorial to see this in action!
