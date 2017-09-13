@@ -41,7 +41,7 @@ This document describes version 1 of the Interledger Testnet Stack. Version 2 di
 * The `Ack` call type is removed and the remaining call type id's are decreased by 1 (from 2..7 to 1..6)
 * The `rejectionReason` field of `Reject` is removed
 * For `Message` and `Response`, protocolData is wrapped in a SEQUENCE (this does not affect the OER encoding)
-* The name 'CLP' will probably be replaced with a name that better expresses the protocol's peer-to-peer nature.
+* The name 'Common Ledger Protocol (CLP)' will probably be changed to 'Bilateral Transfer Protocol (BTP)'
 
 ## Changes to CLP usage
 * Never send `Ack`, instead send `Response` with an empty protocol data array. Conversely, when receiving a `Response` with no protocol data, interpret it as an `Ack`.
