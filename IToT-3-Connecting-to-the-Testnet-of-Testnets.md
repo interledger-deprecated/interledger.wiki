@@ -3,5 +3,5 @@
 [MAINTENANCE] See https://github.com/michielbdejong/ilp-node/issues/39
 
 # Third step: Connect to Amundsen
-* Run `node scripts/genSecrets.js wss://amundsen.michielbdejong.com` to switch your `config/clp.js` file from two local CLP accounts to two CLP accounts at the hosted 'Amundsen' testnet connector.
+* Run `node scripts/genSecrets.js wss://amundsen.michielbdejong.com` to switch your `config/client1.js` and  `config/client2.js` files from two local CLP accounts to two CLP accounts at the hosted 'Amundsen' testnet connector.
 
