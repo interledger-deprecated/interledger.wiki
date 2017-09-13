@@ -41,6 +41,7 @@ This document describes version 1 of the Interledger Testnet Stack. Version 2 di
 * The `Ack` call type is removed and the remaining call type id's are decreased by 1 (from 2..7 to 1..6)
 * The `rejectionReason` field of `Reject` is removed
 * For `Message` and `Response`, protocolData is wrapped in a SEQUENCE (this does not affect the OER encoding)
+* The name 'CLP' will probably be replaced with a name that better expresses the protocol's peer-to-peer nature.
 
 ## Changes to CLP usage
 * Never send `Ack`, instead send `Response` with an empty protocol data array. Conversely, when receiving a `Response` with no protocol data, interpret it as an `Ack`.
@@ -49,7 +50,7 @@ This document describes version 1 of the Interledger Testnet Stack. Version 2 di
 
 ## Changes to Setup
 * A new core protocol, 'setup' is added, that has one packet type 'auth', whose data is the TOKEN as a VarOctetString. Note that the bytes in the TOKEN are therefore no longer constrained to URL-allowed ASCII characters. 
-* The `/TOKEN` suffix of the WebSocket URL is removed. Instead, the client needs to send a `Message` containing an 'auth' packet in its 'setup' protocol data. If the TOKEN is correct, or this is the first time this client connects, the server responds with an empty `Response` packet, by way of acknowledgement. If the TOKEN is incorrect, or none is sent within about 10 seconds of opening the WebSocket connection, the server will respond with an `Error` packet containing the byte 0 as its 'setup' protocol data, and then close the connection.
+* The `/TOKEN` suffix of the WebSocket URL is removed. Instead, the client needs to send a `Message` containing an 'auth' packet in its 'setup' protocol data. If the TOKEN is correct, or this is the first time this client connects, the server responds with an empty `Response` packet, by way of acknowledgement. If the TOKEN is incorrect, the server will respond with an `Error` packet containing the byte 0 as its 'setup' protocol data, and then close the connection. If the client doesn't send none within about 10 seconds of opening the WebSocket connection, the server will send a `Message` packet containing the byte 0 as its 'setup' protocol data, and then close the connection.
 * Servers may put restrictions on the NAME a client chooses, and close the connection if those restrictions are not met. In particular, it can use a whitelist, or require approval from the server admin before the server accepts a new client.
 * Servers may put restrictions on the TOKEN a client chooses, and close the connection if those restrictions are not met. The TOKEN can be derivable from the NAME by some process (e.g. a WebFinger lookup), it can be hard-coded in configuration, it can be agreed out-of-band, etc.
 
