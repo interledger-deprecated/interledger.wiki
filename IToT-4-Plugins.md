@@ -1,15 +1,8 @@
-[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)
-
-**[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)**
-
-[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)
-
-
 # Using ILP Plugins
 
 So far, you used ilp-node to run your IToT connector. The software architecture of ilp-node is based around Peers, and ledgers like XRP are implemented as 'virtual peers'. Each virtual peer uses a nodejs module that implements the ['ledger plugin interface'](https://interledger.org/rfcs/0004-ledger-plugin-interface/): it exposes a common way to prepare, fulfill, and reject a transfer, as well as events for when a transfer to your account is prepared by someone else. This tutorial shows you how to use such plugins on their own; in this case, ilp-plugin-xrp-escrow. That way, you get a bit more of an inside view on the software development around Interledger.
 
-When you set up an IToT node, it doesn't matter which ledger you connect to first. Just like it doesn't matter whether you connect to the internet via WiFi or Ethernet or 3G. The easiest way to set up an IToT node, so far, is using a NodeJS script running on your laptop, in combination with an XRP testnet account. First, we need an Interledger payment script. Interledger payments are quite simple in fact, you just need to send the generate a random string called the fulfillment, and then send the SHA256 hash of that fulfillment along with your ledger-specific transfer. If you pay to yourself then you can easily reply to the incoming payment from the same script, using the fulfillment of the SHA256 condition. In a NodeJS script, this can be done as follows:
+In this tutorial, we will use [Interledger over XRP](https://github.com/interledger/interledger/wiki/Interledger-over-XRP) to send an Interledger payment over the XRP ledger. Interledger payments are quite simple in fact, you just need to generate a random string called the fulfillment, and then send the SHA256 hash of that fulfillment along with your ledger-specific transfer. If you pay to yourself then you can easily reply to the incoming payment from the same script, using the fulfillment of the SHA256 condition. In a NodeJS script, this can be done as follows:
 * Install NodeJS version 6 or higher, for instance using the [Node Version Manager (nvm)](https://github.com/creationix/nvm#installation).
 * Run `npm install crypto ilp-packet uuid`
 * save the following code as `test-payment.js`:
@@ -51,68 +44,81 @@ module.exports = function(sender, receiver, connector) {
   })
 }
 ```
-The next step is to get an XRP testnet wallet! :) So go to https://ripple.com/build/ripple-test-net/ and click 'Generate credentials'. Now put the values from there in a second NodeJS script, called 'xrp-tester.js'. Say your `'ADDRESS'` is for instance 'rKVxyVcWApvaKCEhEiXgJWdg2hdGuTwDEV' and your `'SECRET'` is for instance 'shRm6dnkLMzTxBUMgCy6bB6jweS3X'. As you can see, your wallet already contains 10,000 test-XRP, and on the right you see the server for `'WEBSOCKETS'` is 'wss://s.altnet.rippletest.net:51233'.
-The only other thing you need to know to complete your xrp-tester.js script, is that we're running a service at XRP testnet address 'rPpjQCZL3tzXPo4Qx8Fm7Pe5s1Xsa98cHg', which you can use as the `CONNECTOR` to test against. So now you can compose the second NodeJS script, using all those values:
-* Download the plugin for connecting to XRP: `npm install michielbdejong/ilp-plugin-xrp-escrow#mj-testnet-1` (once https://github.com/ripple/ilp-plugin-xrp-escrow/pull/9 and https://github.com/michielbdejong/ilp-plugin-xrp-escrow/pull/1 get merged, just `npm install ilp-plugin-xrp-escrow` will work as well)
-* Save the following as xrp-tester.js (but filling in your own values for ADDRESS and SECRET):
-```js
-// the values from earlier, fill in your own ones here!
-const ADDRESS='rKVxyVcWApvaKCEhEiXgJWdg2hdGuTwDEV'
-const SECRET='shRm6dnkLMzTxBUMgCy6bB6jweS3X'
-const WEBSOCKETS='wss://s.altnet.rippletest.net:51233'
-const CONNECTOR='rPpjQCZL3tzXPo4Qx8Fm7Pe5s1Xsa98cHg'
-const PREFIX = 'test.crypto.xrp.'
 
+Now you can compose the second NodeJS script, using the same XRP configs which you used in the [XRP and the Interfaucet](https://github.com/interledger/interledger/wiki/IToT-2-XRP-and-the-Interfaucet) tutorial:
+
+* Download the plugin for connecting to XRP: `npm install michielbdejong/ilp-plugin-xrp-escrow#3fadeb4` (this revision has a few differences which have not been merged into the official ilp-plugin-xrp-escrow module yet).
+* Save the following as xrp-tester.js (but filling in your own values for ACCOUNT and SECRET):
+```js
 const pay = require('./test-payment')
 const Plugin = require('ilp-plugin-xrp-escrow')
 
-const plugin = new Plugin({
-  secret: SECRET,
-  server: WEBSOCKETS,
-  prefix: PREFIX
-})
+const config1 = require('/path/to/ilp-node/config/client1').xrp
+const config2 = require('/path/to/ilp-node/config/client2').xrp
 
-// pay to self:
-pay(plugin, plugin, PREFIX + CONNECTOR)
+console.log({ config1, config2 })
+
+// Don't confuse your 'ILP ADDRESS' with your 'XRP ACCOUNT',
+// which in the context of XRP is also sometimes called 'ADDRESS'...
+const ILP_ADDRESS = config2.prefix + config2.account
+
+// pay to self
+pay(new Plugin(config1), new Plugin(config2), ILP_ADDRESS)
 ```
+
 * now run the script: `node xrp-tester.js`
-* it should scroll a lot of information (prepare out -> prepare in -> fulfill out -> fulfill in), ending with something like:
-```sh
-test success! { id: '665f9fb5-6988-47a9-a3c3-1ec27974ec96',
-  to: 'test.crypto.xrp.rPpjQCZL3tzXPo4Qx8Fm7Pe5s1Xsa98cHg',
-  from: 'test.crypto.xrp.rKVxyVcWApvaKCEhEiXgJWdg2hdGuTwDEV',
+* it should output something like:
+
+```js
+{ config1:
+   { secret: 'ssGjGT4sz4rp2xahcDj87P71rTYXo',
+     account: 'rrhnXcox5bEmZfJCHzPxajUtwdt772zrCW',
+     server: 'wss://s.altnet.rippletest.net:51233',
+     prefix: 'test.crypto.xrp.' },
+  config2:
+   { secret: 'snWRByL1KRSSprArJJvxDaiJfujLC',
+     account: 'rB1vPd6fnPZQUHmnxexfzXsUPdKKjfTQxQ',
+     server: 'wss://s.altnet.rippletest.net:51233',
+     prefix: 'test.crypto.xrp.' } }
+connected test.crypto.xrp.rrhnXcox5bEmZfJCHzPxajUtwdt772zrCW test.crypto.xrp.rB1vPd6fnPZQUHmnxexfzXsUPdKKjfTQxQ
+transfer arrived { id: 'be8fec6c-429f-4dbe-8369-9bd88a3e0d7e',
+  to: 'test.crypto.xrp.rB1vPd6fnPZQUHmnxexfzXsUPdKKjfTQxQ',
+  from: 'test.crypto.xrp.rrhnXcox5bEmZfJCHzPxajUtwdt772zrCW',
+  direction: 'incoming',
+  ledger: 'test.crypto.xrp.',
+  amount: '10',
+  ilp: 'AT0AAAAAAAAAATJ0ZXN0LmNyeXB0by54cnAuckIxdlBkNmZuUFpRVUhtbnhleGZ6WHNVUGRLS2pmVFF4UQAA',
+  executionCondition: 'QrCxwWezWvpbY525fPlMqMeHGWMYZKY2qFXIYwV3uyQ',
+  noteToSelf: undefined,
+  expiresAt: '2017-09-13T12:00:16.000Z' }
+test success! { id: 'be8fec6c-429f-4dbe-8369-9bd88a3e0d7e',
+  to: 'test.crypto.xrp.rB1vPd6fnPZQUHmnxexfzXsUPdKKjfTQxQ',
+  from: 'test.crypto.xrp.rrhnXcox5bEmZfJCHzPxajUtwdt772zrCW',
   direction: 'outgoing',
   ledger: 'test.crypto.xrp.',
   amount: '10',
-  ilp: 'AT0AAAAAAAAAATJ0ZXN0LmNyeXB0by54cnAucktWeHlWY1dBcHZhS0NFaEVpWGdKV2RnMmhkR3VUd0RFVgAA',
-  executionCondition: 'VKM6nZs6JsQ3nJ5xWWT_bkqShYh6dkLTxa-GAcloGQI',
-  noteToSelf: undefined,
-  expiresAt: '2017-08-03T09:01:21.000Z' } G2rV3ennnA3BWL3aJVNa46_jNEfKhEggn6oJYiEWDNg
+  ilp: 'AT0AAAAAAAAAATJ0ZXN0LmNyeXB0by54cnAuckIxdlBkNmZuUFpRVUhtbnhleGZ6WHNVUGRLS2pmVFF4UQAA',
+  executionCondition: 'QrCxwWezWvpbY525fPlMqMeHGWMYZKY2qFXIYwV3uyQ',
+  noteToSelf: {},
+  expiresAt: '2017-09-13T12:00:16.000Z' } zhNt6WOyCGhXRzNBk0Q8LeyEqzQKr2Xp6zpsb0RiRTw
 ```
 
 ## Becoming a connector
 
-The previous test showed how you can send an Interledger payment from your XRP testnet wallet, to the XRP-compatible connector running on `test.crypto.xrp.rPpjQCZL3tzXPo4Qx8Fm7Pe5s1Xsa98cHg`, back to your own wallet.
+The previous test showed how you can send an Interledger payment from one XRP testnet wallet to the other.
 
-The next step is to look at what this connector is actually doing. The connector you tested against runs on Heroku, and this is its source code:
+The next step is to write an actual Interledger connector! Save the following file as `connector.js`:
 
 ```js
-console.log('Instantiating xrp-to-xrp testnet connector',
-  process.env.ADDRESS,
-  process.env.SECRET,
-  process.env.WEBSOCKETS,
-  process.env.PREFIX
-)
 const Packet = require('ilp-packet')
 const uuid = require('uuid/v4')
 
+const config = require('../path/to/ilp-node/config/server').xrp
+console.log(config)
+
 const Plugin = require('ilp-plugin-xrp-escrow')
 const plugins = {
-  xrp: new Plugin({
-    secret: process.env.SECRET,
-    server: process.env.WEBSOCKETS,
-    prefix: process.env.PREFIX
-  })
+  xrp: new Plugin(config)
 }
 const kv = {
   store: {},
@@ -122,15 +128,15 @@ const kv = {
 
 function getNextHop(transfer) {
   const packet = Packet.deserializeIlpPayment(Buffer.from(transfer.ilp, 'base64'))
-  if (packet.account.startsWith(prefix)) {
+  if (packet.account.startsWith(config.prefix)) {
     if (transfer.amount > packet.amount) {
       return {
         peer: 'xrp',
         transfer: {
           id: uuid(),
-          ledger: prefix,
-          from: prefix + process.env.XRP_ADDRESS,
-          to: packet.account,
+          ledger: config.prefix,
+          from: config.prefix + config.account,
+          to: packet.account, // the 'account' field in the ILP packet is an ILP address, not a ledger account
           amount: packet.amount,
           executionCondition: transfer.executionCondition,
           expiresAt: new Date(new Date(transfer.expiresAt).getTime() - 10000).toISOString(),
@@ -177,4 +183,26 @@ It is built on top of the [LedgerPluginInterface](https://interledger.org/rfcs/0
 
 As you can see, it uses a key-value store to remember where a previously forwarded transfer came from, so it can send the fulfillment back in the right direction (this code assumes the connector is single-threaded).
 
-To build a more interesting connector, we will need to connect at least one more ledger.
+This connector can only deal with on-ledger escrow, and doesn't have CLP capabilities, but it does implement proper [Interledger chaining](https://github.com/interledger/interledger/wiki/IToT-1-Hello-Interledger#interledger-chaining).
+To test it, run `node connector.js` in one terminal window, and then in another window run a slightly adapted tester script, 'xrp-tester2.js':
+```js
+const pay = require('./test-payment')
+const Plugin = require('ilp-plugin-xrp-escrow')
+
+const config1 = require('../michielbdejong/ilp-node/config/client1').xrp
+const config2 = require('../michielbdejong/ilp-node/config/client2').xrp
+const connectorConfig = require('../michielbdejong/ilp-node/config/server').xrp
+
+console.log({ config1, config2, connectorConfig })
+
+const CONNECTOR_ILP_ADDRESS = connectorConfig.prefix + connectorConfig.account
+
+// pay to self
+pay(new Plugin(config1), new Plugin(config2), CONNECTOR_ILP_ADDRESS)
+```
+
+# clp-frog and clp-cat
+
+The ledger plugin interface ('LPI') is a great abstraction for, on the one hand, allowing people to build custom ledger plugins for all sorts of ledgers, and on the other allow people to build sender, receiver, and connector software, in a ledger-independent way. Each ledger plugin can also be turned into an adapter proxy which translates Interledger-over-CLP to for instance Interledger-over-XRP, or over any other ledger. We call the wrapper, that makes a plugin into a CLP server, the [clp-frog](https://github.com/michielbdejong/clp-frog). Especially if you are developing in a programming language other than JavaScript, you will find clp-frog useful, since it allows you to write your app with only CLP support, and then use Frogs as proxies to all ledger varieties.
+
+Since CLP is a protocol over WebSockets and not over http, you can't very easily use curl for testing and debugging. Also, because it is a binary protocol and not JSON, you need to encode and decode CLP packets. To do both these things at the same time, use [clp-cat](https://github.com/michielbdejong/clp-cat). You can run the examples from the clp-cat README to see messages and payments travel over Cat1 -> Frog1 -> PluginBells1 -> https://red.ilpdemo.org/ledger -> PluginBells2 -> Frog2 -> Cat2. The Frog wraps around [PluginBells](https://github.com/interledgerjs/ilp-plugin-bells) to create a CLP-to-[FiveBellsLedger](https://github.com/interledgerjs/five-bells-ledger) proxy, which can act as a link between ClpCat and FiveBellsLedger. The example scripts send commands to the ledger, and ClpCat logs the outgoing CLP packets (in green) as well as the incoming CLP packets (in red), so that you can see exactly what happens on-the-wire in the WebSocket of both CLP connections.
