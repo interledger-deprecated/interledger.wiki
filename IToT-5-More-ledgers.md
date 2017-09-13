@@ -1,3 +1,9 @@
+[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)
+
+**[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)**
+
+[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)
+
 # Next step: Connect to Ethereum Rinkeby
 
 Sending Interledger payments over Ethereum's testnet is slightly more complicated, because you need to run a geth node, connected to the Rinkeby network.
