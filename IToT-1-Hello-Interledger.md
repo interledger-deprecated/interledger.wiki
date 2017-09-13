@@ -22,7 +22,7 @@ started { clp:
 
 In another:
 ```js
-$ node scripts/flood.js 10000 clp clp
+$ node ./node_modules/ilp-node/scripts/flood.js 10000 clp clp
 [ '/Users/michiel/.nvm/versions/node/v7.7.1/bin/node',
   '/Users/michiel/gh/michielbdejong/ilp-node/scripts/flood.js',
   '10000',
