@@ -1,6 +1,14 @@
+
+[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)
+
+**[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)**
+
+[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)
+
+
 # Second step: Connect an XRP testnet wallet
 * Get XRP credentials for three accounts, from https://ripple.com/build/ripple-test-net/
-* Edit `config/server.js`, `config/client1.js` and `config/client2.js` in your local checkout of ilp-node
+* Edit `config/server.js`, `config/client1.js` and `config/client2.js` in your local checkout of ilp-node (which is `./node_modules/ilp-node/` if you followed [the Hello Interledger tutorial](https://github.com/interledger/interledger/wiki/IToT-1-Hello-Interledger)).
 * Make sure the 'xrp.connector' of client1 is equal to the 'xrp.address' of the server.
 * Use the flood script to send XRP to CLP, CLP to XRP, and XRP to XRP payments, in one screen:
 ```sh
