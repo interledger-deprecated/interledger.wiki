@@ -40,6 +40,7 @@ This document describes version 1 of the Interledger Testnet Stack. Version 2 di
 ## Changes to CLP ASN.1
 * The `Ack` call type is removed and the remaining call type id's are decreased by 1 (from 2..7 to 1..6)
 * The `rejectionReason` field of `Reject` is removed
+* The `rejectionReason` field of `Error` is replaced by `code`, `name`, `triggeredAt` and `data`, see https://github.com/interledger/rfcs/pull/291/files#diff-2c87a4d4e57dd9430f40e0fe2b4d295aR58
 * For `Message` and `Response`, protocolData is wrapped in a SEQUENCE (this does not affect the OER encoding)
 * The name 'Common Ledger Protocol (CLP)' will probably be changed to 'Bilateral Transfer Protocol (BTP)'
 
