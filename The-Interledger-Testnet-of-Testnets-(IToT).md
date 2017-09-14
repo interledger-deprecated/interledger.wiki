@@ -6,10 +6,10 @@ The Interledger Testnet-of-Testnets ("IToT") is still under construction, but yo
 
 # Tutorials
 * [IToT 1](https://github.com/interledger/interledger/wiki/IToT-1-Hello-Interledger): Hello, Interledger!
-* [IToT 2](https://github.com/interledger/interledger/wiki/IToT-2-XRP-and-the-Interfaucet): XRP and the Interfaucet
-* [IToT 3](https://github.com/interledger/interledger/wiki/IToT-3-Connecting-to-the-Testnet-of-Testnets): Connecting to the Testnet of Testnets
-* [IToT 4](https://github.com/interledger/interledger/wiki/IToT-4-Plugins): Plugins
-* [IToT 5](https://github.com/interledger/interledger/wiki/IToT-5-More-ledgers): More Ledgers
+* [IToT 2](https://github.com/interledger/interledger/wiki/IToT-2-Combining-CLP-and-XRP): Combining CL and XRP
+* [IToT 3](https://github.com/interledger/interledger/wiki/IToT-3-Connecting-to-the-Testnet-of-Testnets): Connecting to the Testnet of Testnets, introducing Amundsen and the Interfaucet
+* [IToT 4](https://github.com/interledger/interledger/wiki/IToT-4-Plugins): Plugins, introducing the LPI, Frogs, and Cats, for JavaScript and other developers
+* [IToT 5](https://github.com/interledger/interledger/wiki/IToT-5-More-ledgers): More Ledgers, adding Ethereum as a second ledger
 
 # Next step: Up to you!
 * We have a list of open issues on https://github.com/michielbdejong/ilp-node/issues but that's by no means an exhaustive list.
