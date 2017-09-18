@@ -6,7 +6,7 @@
 * make sure you have node installed (you can easily install it using http://nvm.sh)
 * In one screen:
 ```sh
-$ npm install ilp-node@3.4.0
+$ npm install michielbdejong/ilp-node#mj-clp-to-btp
 $ node ./node_modules/ilp-node/src/server-from-config-file
 started { btp:
    { listen: 8000,

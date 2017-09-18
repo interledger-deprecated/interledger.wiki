@@ -189,8 +189,8 @@ To test it, run `node connector.js` in one terminal window, and then in another 
 const pay = require('./test-payment')
 const Plugin = require('ilp-plugin-xrp-escrow')
 
-const config1 = require('../michielbdejong/ilp-node/config/client1').xrp
-const config2 = require('../michielbdejong/ilp-node/config/client2').xrp
+const config1 = require('../path/to/ilp-node/config/client1').xrp
+const config2 = require('../path/to/ilp-node/config/client2').xrp
 const connectorConfig = require('../michielbdejong/ilp-node/config/server').xrp
 
 console.log({ config1, config2, connectorConfig })
