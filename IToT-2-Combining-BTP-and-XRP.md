@@ -1,10 +1,10 @@
 # Second step: Connect an XRP testnet wallet
 * Get XRP credentials for three accounts, from https://ripple.com/build/ripple-test-net/
 * Edit `config/server.js`, `config/client1.js` and `config/client2.js` in your local checkout of ilp-node (which is `./node_modules/ilp-node/` if you followed [the Hello Interledger tutorial](https://github.com/interledger/interledger/wiki/IToT-1-Hello-Interledger)).
-* Use the flood script to send XRP to CLP, CLP to XRP, and XRP to XRP payments, in one screen:
+* Use the flood script to send XRP to BTP, BTP to XRP, and XRP to XRP payments, in one screen:
 ```sh
 $ node src/server-from-config-file.js
-started { clp:
+started { btp:
    { listen: 8000,
      path: '/ilp-node-3/api/v1',
      name: 'ab833ece33938b2327b0d7ab78a28a39c498c9915e8ab05026d5400f0fa2da34',
@@ -18,20 +18,20 @@ started { clp:
 ```
 and in another screen:
 ```sh
-$ node scripts/flood.js 10 clp xrp
+$ node scripts/flood.js 10 btp xrp
 [ '/Users/michiel/.nvm/versions/node/v7.7.1/bin/node',
   '/Users/michiel/gh/michielbdejong/ilp-node/scripts/flood.js',
   '10',
-  'clp',
+  'btp',
   'xrp' ]
 flooder open, flooding
 10 transfers took 36368ms, that is 0.27496700395952484 payments per second.
-$ node scripts/flood.js 10 xrp clp
+$ node scripts/flood.js 10 xrp btp
 [ '/Users/michiel/.nvm/versions/node/v7.7.1/bin/node',
   '/Users/michiel/gh/michielbdejong/ilp-node/scripts/flood.js',
   '10',
   'xrp',
-  'clp' ]
+  'btp' ]
 flooder open, flooding
 10 transfers took 34674ms, that is 0.2884005306569764 payments per second.
 ^C
@@ -54,7 +54,7 @@ TODO: describe vouching and link to https://github.com/interledger/interledger/w
 
 # Rollback
 
-TODO: show how CLP balance decreases whenever your on-ledger transfer is rejected.
+TODO: show how BTP balance decreases whenever your on-ledger transfer is rejected.
 
 # Next
 

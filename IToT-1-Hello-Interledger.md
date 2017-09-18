@@ -8,7 +8,7 @@
 ```sh
 $ npm install ilp-node@3.4.0
 $ node ./node_modules/ilp-node/src/server-from-config-file
-started { clp:
+started { btp:
    { listen: 8000,
      name: 'ab833ece33938b2327b0d7ab78a28a39c498c9915e8ab05026d5400f0fa2da34',
      initialBalancePerPeer: 10000,
@@ -22,12 +22,12 @@ started { clp:
 
 In another:
 ```js
-$ node ./node_modules/ilp-node/scripts/flood.js 10000 clp clp
+$ node ./node_modules/ilp-node/scripts/flood.js 10000 btp btp
 [ '/Users/michiel/.nvm/versions/node/v7.7.1/bin/node',
   '/Users/michiel/gh/michielbdejong/ilp-node/scripts/flood.js',
   '10000',
-  'clp',
-  'clp' ]
+  'btp',
+  'btp' ]
 flooder open, flooding
 10000 transfers took 4179ms, that is 2392.916965781287 payments per second.
 ^C

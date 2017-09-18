@@ -119,9 +119,9 @@ again and run `personal.unlockAccount('0x8b3fbd781096b51e68448c6e5b53b240f663199
 to unlock the server account. Then, in your Apache container:
 
 ```sh
-> node scripts/testrun.js 1 clp clp
-> node scripts/testrun.js 1 clp eth
-> node scripts/testrun.js 1 eth clp
+> node scripts/testrun.js 1 btp btp
+> node scripts/testrun.js 1 btp eth
+> node scripts/testrun.js 1 eth btp
 > node scripts/testrun.js 1 eth eth
 ```
 
