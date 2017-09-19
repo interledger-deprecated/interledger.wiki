@@ -1,58 +1,82 @@
 This wiki-page defines version 1 of the testnet-of-testnets, from the point of view of messages exchanged on the wire. It does not describe the part of the interaction which goes via one of the blockchain testnets, only the direct node-to-node communication.
 
 # Versioning
-Currently, this first version is the only version. Starting October 2017, the second version will be implemented, and testnet nodes need to support version 2 starting January 2018. From then on, each version is live for a year, and a new version will be added twice a year (on 1 January and on 1 July), to create overlapping version updates. So the release schedule looks as follows:
+Currently, '17Q3' is the only live version, and '17Q4' will be implemented in Amundsen soon. Testnet nodes can then choose which of the two they prefer to use. Each version is available for a year (dev phase + live phase), and a new version will be added each quarter (on 1 January, 1 April, 1 July, and 1 October), to create overlapping version updates. So the release schedule looks as follows:
 
-| Version | 2017-Q3/4 | 2018-Q1/2 | 2018-Q3/4 | 2019-Q1/2 | 2019-Q3/4 |
-|---------|-----------|-----------|-----------|-----------|-----------|
-|    1    | live *)   | live      |           |           |           |
-|    2    | dev **)   | live      | live      |           |           |
-|    3    | spec      | dev       | live      | live      |           |
-|    4    |           | spec      | dev       | live      | live      |
-|    5    |           |           | spec      | dev       | live      |
-|    6    |           |           |           | spec      | dev       |
-|    7    |           |           |           |           | spec      |
+| Version | 2017-Q3 | 2017-Q4 | 2018-Q1 | 2018-Q2 | 2018-Q3 | 2018-Q4 |
+|---------|---------|---------|---------|---------|---------|---------|
+|   17Q3  | dev 1)  | live    | live    | live    |         |         |
+|   17Q4  | spec 2) | dev     | live    | live    | live    |         |
+|   18Q1  |         | spec    | dev     | live    | live    | live    |
+|   18Q2  |         |         | spec    | dev     | live    | live    |
+|   18Q3  |         |         |         | spec    | dev     | live    |
+|   18Q4  |         |         |         |         | spec    | dev     |
+|   19Q1  |         |         |         |         |         | spec    |
 
-*) Version 1 'spec' was ready in August 2017, and 'dev' is planned to be ready in October 2017, so 'live' phase of this version will only be 8 months, instead of 12.
+1) Version 17Q3 'spec' was extended from 1 July to 28 August so that BTP could be included, and 'dev' phase was cut short from 1 October to 18 September, to make place for BTP/1.0.
 
-**) Version 2 'spec' is planned to be ready in October 2017, so 'dev' phase of this version will only be 2 months, instead of 6.
+2) Version 17Q4 'spec' was cut short from 1 October to 18 September to speed up the availability of a BTP/1.0 end-point at Amundsen, so 'dev' phase of this version will be slightly longer.
+
+3) This versioning schedule was adapted from the testnet's original six-months update schedule, because of https://github.com/michielbdejong/ilp-node/issues/46
 
 The three phases of a version are 'spec', 'dev', and 'live', and this is what they mean:
 
 ## spec phase
 
-Changes to BTP and to protocols on top of BTP are discussed in https://github.com/interledger/rfcs. Whatever is in master at the end of the phase, will be used on this wiki page, as the result of the spec phase. For instance, for version 1, BTP version [`8b65d63`](https://github.com/interledger/rfcs/blob/8b65d63e3aeaadeeb40ca5d2c86722eadf11ab77/asn1/CommonLedgerProtocol.asn) from the rfcs repo (then still called CommonLedgerProtocol) was used.
+Changes to BTP and to protocols on top of BTP are discussed in https://github.com/interledger/rfcs. Whatever is in master at the end of the phase, will be used on this wiki page, as the result of the spec phase. For instance, for version 17Q3, BTP version [`8b65d63`](https://github.com/interledger/rfcs/blob/8b65d63e3aeaadeeb40ca5d2c86722eadf11ab77/asn1/CommonLedgerProtocol.asn) from the rfcs repo (then still called CommonLedgerProtocol) was used.
+
 ## dev phase
 
-Once the spec has been frozen, implementors have six months to add support for the new version. If ambiguities are discovered in the spec, they are clarified during the dev phase. Software versions with support for the new spec version can already be published during this phase.
+Once the spec has been frozen, subprotocols can still be added and built out for another three months. If ambiguities are discovered in the spec, they are clarified during the dev phase. Amundsen's endpoint for the version that's in dev phase will be updated often, and Software versions that use only this new spec version can already be published during this phase.
 
 ## live phase
 
 Testnet nodes have six months to update their live deployed testnet nodes to a software version that supports the new spec version. If bugs are found during this phase, they are fixed, even if they represent a breaking change. This means it's useful to know both the spec version and the software product and version of your peer's end-point, so that you can support connecting to buggy software. If ambiguities in the spec are discovered, then the spec is adapted to whatever was implemented.
 
-## Extensions
-The setup procedure, BTP, and the `ilp`, `info`, `balance` protocols, together from the Interledger Testnet Stack.
-The `ccp`, `vouch`, and `paychan` protocols are extensions. Extensions can be introduced at any time, and can be expanded at any time (adding new call types to one), but no breaking changes are allowed within one Interledger Testnet Stack version.
+## Sub-protocols
 
-# Changes between versions 1 and 2
-This document describes version 1 of the Interledger Testnet Stack. Version 2 differs from version 1 in the following ways (note this list is still subject to change, as version 2 has not been frozen yet):
+Although the BTP spec does not change during the dev phase, sub-protocols like `auth`, `ilp`, `info`, `balance`, etcetrera can be introduced at any time during the dev phase, and can be expanded at any time (adding new call types to one), but breaking changes in any sub-protocols always need to be postponed until the next version.
+
+# Changes between versions 17Q3 and 17Q4
+
+This document describes version 17Q3 of the Interledger Testnet Stack. Version 17Q4 differs from version 17Q3 in the following ways (note this list is still subject to change, as not all sub-protocols that existed in 17Q3 have been added to 17Q4 yet):
+
 ## Changes to BTP ASN.1
-* The `Ack` call type is removed and the remaining call type id's are decreased by 1 (from 2..7 to 1..6)
-* The `rejectionReason` field of `Reject` is removed
-* The `rejectionReason` field of `Error` is replaced by `code`, `name`, `triggeredAt` and `data`, see https://github.com/interledger/rfcs/pull/291/files#diff-2c87a4d4e57dd9430f40e0fe2b4d295aR58
-* For `Message` and `Response`, protocolData is wrapped in a SEQUENCE (this does not affect the OER encoding)
+
+* The `Ack` call type was removed and the remaining call type id's were decreased by 1 (from 2..7 to 1..6)
+* The `rejectionReason` field of `Reject` was removed
+* The `rejectionReason` field of `Error` was replaced by `code`, `name`, `triggeredAt` and `data`, see https://github.com/interledger/rfcs/pull/291/files#diff-2c87a4d4e57dd9430f40e0fe2b4d295aR58
+* For `Message` and `Response`, protocolData was wrapped in a SEQUENCE (this does not affect the OER encoding)
 * The name 'Common Ledger Protocol (CLP)' was changed to 'Bilateral Transfer Protocol (BTP)'
 
 ## Changes to BTP usage
+
 * Never send `Ack`, instead send `Response` with an empty protocol data array. Conversely, when receiving a `Response` with no protocol data, interpret it as an `Ack`.
 * Only send `Error` to report an error at the btp level; to report an error at the protocol level, send `Response` and put the error inside the correct protocol data entry. For instance, to report that a quote request failed, even though the `Message` call containing it was successfully unpacked, send a `Response` with protocolData: { protocolName: 'ilp', contentType: applicationOctetString, data: <IlpError> }`.
 * In a `Reject`, put the `rejectionReason` in the appropriate protocolData entry (probably 'ilp').
 
 ## Changes to Setup
-* Two new core protocols 'auth' and 'debug' are added, as described in https://github.com/interledger/rfcs/blob/7a5eb38fd38136eb58f7002644a2d028b1e3fab6/00XX-common-ledger-protocol/00XX-common-ledger-protocol.md#authentication, and they replace the TOKEN from the WebSocket URL. Note that the bytes in the TOKEN are therefore no longer constrained to URL-allowed ASCII characters. 
-* The `/TOKEN` suffix of the WebSocket URL is removed.
+
+* Three new sub-protocols, 'auth', 'auth_username', and 'auth_token' are added, as described in https://github.com/interledger/rfcs/pull/300, and they replace the NAME and TOKEN from the WebSocket URL. Note that the bytes in the NAME and TOKEN are therefore no longer constrained to URL-allowed ASCII characters, but they are still restricted to UTF-8. 
+* The `/NAME/TOKEN` suffix of the WebSocket URL is removed.
 * Servers may put restrictions on the NAME a client chooses, and close the connection if those restrictions are not met. In particular, it can use a whitelist, or require approval from the server admin before the server accepts a new client.
 * Servers may put restrictions on the TOKEN a client chooses, and close the connection if those restrictions are not met. The TOKEN can be derivable from the NAME by some process (e.g. a WebFinger lookup), it can be hard-coded in configuration, it can be agreed out-of-band, etc.
+
+## Changes to `ilp` sub-protocol
+
+* Decided: None
+
+## Changes to `info` sub-protocol
+
+* Decided: None
+
+## Changes to `balance` sub-protocol
+
+* Decided: The 8 bytes returned are an `Int64`, not a `UInt64`, so that negative balance can be represented
+
+## Changes to `vouch`, `ccp`, and `paychan` sub-protocols
+
+* To be discussed
 
 # BTP
 
