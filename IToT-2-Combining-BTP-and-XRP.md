@@ -3,6 +3,7 @@
 * Edit `config/server.js`, `config/client1.js` and `config/client2.js` in your local checkout of ilp-node (which is `./node_modules/ilp-node/` if you followed [the Hello Interledger tutorial](https://github.com/interledger/interledger/wiki/IToT-1-Hello-Interledger)).
 * Use the flood script to send XRP to BTP, BTP to XRP, and XRP to XRP payments, in one screen:
 ```sh
+$ npm install michielbdejong/ilp-node#62a7979
 $ node ./node_modules/ilp-node/src/server-from-config-file.js
 started { btp:
    { listen: 8000,
