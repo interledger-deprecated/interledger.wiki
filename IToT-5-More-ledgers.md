@@ -1,8 +1,6 @@
-[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)
-
-**[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)**
-
-[MAINTENANCE] this tutorial is currently not working, we hope to have it correct again later today (13 sep 2017)
+[MAINTENANCE: This tutorial is currently being proofread and will probably not work when you try it out, come to https://gitter.im/interledger/testnet-of-testnets for updates!]
+[MAINTENANCE: This tutorial is currently being proofread and will probably not work when you try it out, come to https://gitter.im/interledger/testnet-of-testnets for updates!]
+[MAINTENANCE: This tutorial is currently being proofread and will probably not work when you try it out, come to https://gitter.im/interledger/testnet-of-testnets for updates!]
 
 # Next step: Connect to Ethereum Rinkeby
 

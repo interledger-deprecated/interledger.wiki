@@ -1,3 +1,7 @@
+[MAINTENANCE: Amundsen and the Interfaucet are currently being upgraded, come to https://gitter.im/interledger/testnet-of-testnets for updates!]
+[MAINTENANCE: Amundsen and the Interfaucet are currently being upgraded, come to https://gitter.im/interledger/testnet-of-testnets for updates!]
+[MAINTENANCE: Amundsen and the Interfaucet are currently being upgraded, come to https://gitter.im/interledger/testnet-of-testnets for updates!]
+
 # Connect to the Amundsen bootstrap node
 
 * Make sure you have ilp-node version 3.4.0
