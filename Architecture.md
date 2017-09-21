@@ -1,4 +1,4 @@
-## Backgorund
+## Background
 
 Following some discussion on the weekly call and some previous efforts within the Java implementation project it seemed useful to have some kind of big-picture view of the way the various pieces of this project fit together (or at least how they were intended to when we last discussed it). This page is an attempt to capture this, both to explain the purpose of the many components that have been written but also to guide further work in other languages.
 
