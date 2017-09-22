@@ -187,7 +187,7 @@ It is built on top of the [LedgerPluginInterface](https://interledger.org/rfcs/0
 
 As you can see, it uses a key-value store to remember where a previously forwarded transfer came from, so it can send the fulfillment back in the right direction (this code assumes the connector is single-threaded).
 
-This connector can only deal with on-ledger escrow, and doesn't have BTP capabilities, but it does implement proper [Interledger chaining](https://github.com/interledger/interledger/wiki/IToT-1-Hello-Interledger#interledger-chaining).
+This connector can only deal with on-ledger escrow, and doesn't have BTP capabilities, but it does implement proper [Interledger chaining](https://github.com/interledger/interledger/wiki/IToT-2-Interledger-over-BTP#interledger-chaining).
 To test it, run `node connector.js` in one terminal window, and then in another window run a slightly adapted tester script, 'xrp-tester2.js':
 ```js
 const pay = require('./test-payment')

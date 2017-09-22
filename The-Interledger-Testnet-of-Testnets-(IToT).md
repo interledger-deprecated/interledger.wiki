@@ -5,11 +5,12 @@ Interledger is a protocol that connects ledgers to each other, making them inter
 The Interledger Testnet-of-Testnets ("IToT") is still under construction, but you can follow its development here. Once this information is more mature, it will move to a more permanent location, and a hyperlink will be left behind at this URL.
 
 # Tutorials
-* [IToT 1](https://github.com/interledger/interledger/wiki/IToT-1-Hello-Interledger): Hello, Interledger!
-* [IToT 2](https://github.com/interledger/interledger/wiki/IToT-2-Combining-BTP-and-XRP): Combining BTP and XRP
-* [IToT 3](https://github.com/interledger/interledger/wiki/IToT-3-Connecting-to-the-Testnet-of-Testnets): Connecting to the Testnet of Testnets, introducing Amundsen and the Interfaucet
-* [IToT 4](https://github.com/interledger/interledger/wiki/IToT-4-Plugins): Plugins, introducing the LPI, Frogs, and Cats, for JavaScript and other developers
-* [IToT 5](https://github.com/interledger/interledger/wiki/IToT-5-More-ledgers): More Ledgers, adding Ethereum as a second ledger
+* [IToT 1](https://github.com/interledger/interledger/wiki/IToT-1-Interledger-over-XRP): Sending an Interledger payment over on-ledger escrow
+* [IToT 2](https://github.com/interledger/interledger/wiki/IToT-2-Interledger-over-BTP): Introducing BTP
+* [IToT 3](https://github.com/interledger/interledger/wiki/IToT-3-Combining-BTP-and-XRP): Combining BTP and XRP
+* [IToT 4](https://github.com/interledger/interledger/wiki/IToT-4-Connecting-to-the-Testnet-of-Testnets): Connecting to the Testnet of Testnets, introducing Amundsen and the Interfaucet
+* [IToT 5](https://github.com/interledger/interledger/wiki/IToT-5-Plugins): Plugins, introducing the LPI, Frogs, and Cats, for JavaScript and other developers
+* [IToT 6](https://github.com/interledger/interledger/wiki/IToT-6-More-ledgers): More Ledgers, adding Ethereum as a second ledger
 
 # Next step: Up to you!
 * We have a list of open issues on https://github.com/michielbdejong/ilp-node/issues but that's by no means an exhaustive list.
