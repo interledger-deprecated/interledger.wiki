@@ -1,5 +1,5 @@
-# Second step: Connect an XRP testnet wallet
-* Get XRP credentials for three accounts, from https://ripple.com/build/ripple-test-net/
+# Vouch for an XRP testnet wallet
+* Get XRP credentials for three accounts, from https://ripple.com/build/ripple-test-net/, like you did in [the first tutorial](IToT-1-Interledger-over-XRP.md).
 * Edit `config/server.js`, `config/client1.js` and `config/client2.js` in your local checkout of ilp-node (which is `./node_modules/ilp-node/` if you followed [the Interledger-over-BTP tutorial](https://github.com/interledger/interledger/wiki/IToT-2-Interledger-over-BTP)).
 * Use the flood script to send XRP to BTP, BTP to XRP, and XRP to XRP payments, in one screen:
 ```sh

@@ -1,8 +1,4 @@
-# Before you start:
-* connect to https://gitter.im/interledger/testnet-of-testnets . We're here to help, and the testnet of testnets is still a work in progress, so you'll probably need our help soon.
-* we love hearing from people like you, so even if you don't need help, just come and say Hi! :)
-
-# First step: Set up an ILP node on your laptop
+# Set up an ILP node on your laptop
 * make sure you have node installed (you can easily install it using http://nvm.sh)
 * In one screen:
 ```sh
