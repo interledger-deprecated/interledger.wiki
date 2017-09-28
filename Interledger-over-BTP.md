@@ -68,7 +68,8 @@ This document describes version 17Q3 of the Interledger Testnet Stack. Version 1
 
 ## Changes to `info` sub-protocol
 
-* Decided: None
+* Decided: response to a type 1 request is now directly the ILP address with a MIME_TEXT_PLAIN_UTF8 contentType,
+no longer that address prepended with `0x02` and MIME_APPLICATION_OCTET_STREAM contentType. This page previously incorrectly reported that we decided not to change the info protocol, even though consensus about this change had already been reached.
 
 ## Changes to `balance` sub-protocol
 
