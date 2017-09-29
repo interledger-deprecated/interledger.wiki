@@ -64,7 +64,7 @@ This document describes version 17Q3 of the Interledger Testnet Stack. Version 1
 
 ## Changes to `ilp` sub-protocol
 
-* Decided: None
+* Decided: ILP errors now travel in the `ilp` sub-protocol, instead of in the `rejectionReason` field. ILP errors are to be formatted as described in [IL-RFC-3, draft 2](https://interledger.org/rfcs/0003-interledger-protocol/draft-2.html). ILP payment packets and ILQP request /response packets remain unchanged.
 
 ## Changes to `info` sub-protocol
 
@@ -119,7 +119,7 @@ The WebSocket URL is unique and secret (thanks to the `TOKEN`), and the slave sh
 Both nodes can now announce their on-ledger addresses which the other node can use to initiate Interledger payments directly from a blockchain wallet (see Vouch protocol below).
 
 # ilp
-The "ilp" sub-protocol can be used to attach Interledger payments to PREPARE calls and ILP errors to ERROR calls, as described in [IL-RFC-3, draft 2](https://interledger.org/rfcs/0003-interledger-protocol/draft-2.html), and to attach ILQP requests to MESSAGE calls / ILQP response to RESPONSE calls, as described in [IL-RFC 8, draft 2](https://interledger.org/rfcs/0008-interledger-quoting-protocol/draft-2.html).
+The "ilp" sub-protocol can be used to attach Interledger payments to PREPARE calls, as described in [IL-RFC-3, draft 2](https://interledger.org/rfcs/0003-interledger-protocol/draft-2.html), and to attach ILQP requests to MESSAGE calls / ILQP response to RESPONSE calls, as described in [IL-RFC 8, draft 2](https://interledger.org/rfcs/0008-interledger-quoting-protocol/draft-2.html).
 
 # Info
 The `"info"` protocol defines four packets: first of all, 'get info' (which travels inside a BTP `Message` from slave to master) and 'get info response' (which travels inside a BTP `Response` from master to slave). The 'get info request' packet is a single byte with a value of `0x01`. The 'get info response' packet is of variable length, the first byte having value `0x02`, and the remaining bytes encoding the slave's primary ILP address as an ascii string. The slave's primary ILP address will generally be made up of the master's primary ILP address, followed by a `.`, followed by the slave's `NAME`. Packet type `0x03` is for 'get info full' which invites a response of contentType `applicationJson(2)`, and with contents equal to the `LedgerInfo` object defined in [LPI draft 5](https://interledger.org/rfcs/0004-ledger-plugin-interface/draft-5.html#class-ledgerinfo).
