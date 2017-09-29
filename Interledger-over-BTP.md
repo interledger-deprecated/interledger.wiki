@@ -75,9 +75,19 @@ no longer that address prepended with `0x02` and MIME_APPLICATION_OCTET_STREAM c
 
 * Decided: The 8 bytes returned are an `Int64`, not a `UInt64`, so that negative balance can be represented
 
-## Changes to `vouch`, `ccp`, and `paychan` sub-protocols
+## Changes to `vouch` sub-protocol
+To be decided, but probably the `vouch` sub-protocol will be deprecated in favor of the new `custom` sub-protocol, in the following way:
+* all calls will be of contentType MIME_APPLICATION_JSON, and their content should be the JSON representation of an object containing a `method` and a `data` field, and no other fields.
+* for the 'vouch for' call, the method will be 'vouch_for', and the data will be the `{ address: <theAddress> }`
+* for the 'reach me at' call, the method will be 'reach_me_at', and the data will be the `{ address: <theAddress> }`
+* for the 'rollback' call, to be decided once we have implemented and tested this in https://github.com/interledgerjs/amundsen.
+* 
+## Changes to `ccp` sub-protocol
+To be decided, but probably the `ccp` sub-protocol will be deprecated in favor of the new `custom` sub-protocol, to be used with contentType MIME_APPLICATION_JSON, and exactly like currently implemented in https://github.com/interledgerjs/ilp-connector version 21.1.10. See an example of the `custom` field in https://github.com/interledger/rfcs/blob/master/0021-plugin-rpc-api/0021-plugin-rpc-api.md#send-request-routing. This is for the 'routes' packet, but the 'request full table' packet gets deprecated, as it will now piggy-back on route broadcasts, like implemented in https://github.com/interledgerjs/ilp-connector/commit/7e4189de27640e02de336331ff6c4f6a617a6fed.
 
-* To be discussed
+## Changes to `paychan` sub-protocol
+
+* To be discussed. Basically, we will freeze it to a version of the master branch of https://github.com/interledgerjs/ilp-plugin-payment-channel-framework once it's implemented and tested there.
 
 # BTP
 
