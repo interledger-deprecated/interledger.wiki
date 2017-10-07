@@ -65,6 +65,7 @@ This document describes version 17Q3 of the Interledger Testnet Stack. Version 1
 ## Changes to `ilp` sub-protocol
 
 * Decided: ILP errors now travel in the `ilp` sub-protocol, instead of in the `rejectionReason` field. ILP errors are to be formatted as described in [IL-RFC-3, draft 2](https://interledger.org/rfcs/0003-interledger-protocol/draft-2.html). ILP payment packets and ILQP request /response packets remain unchanged.
+* Clarified during dev phase: https://github.com/interledger/rfcs/pull/204
 
 ## Changes to `info` sub-protocol
 
