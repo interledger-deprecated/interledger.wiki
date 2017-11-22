@@ -66,6 +66,7 @@ This document describes version 17Q3 of the Interledger Testnet Stack. Version 1
 
 * Decided: ILP errors now travel in the `ilp` sub-protocol, instead of in the `rejectionReason` field. ILP errors are to be formatted as described in [IL-RFC-3, draft 2](https://interledger.org/rfcs/0003-interledger-protocol/draft-2.html). ILP payment packets and ILQP request /response packets remain unchanged.
 * Clarified during dev phase: https://github.com/interledger/rfcs/pull/204
+* Optionally, attach data to fulfillment like in https://github.com/interledgerjs/ilp-plugin-payment-channel-framework/pull/59. This should be the same data as what the receiver attached when they fulfilled their incoming transfer, although if it's not, then the payment is still due solely because the correct fulfillment was presented.
 
 ## Changes to `info` sub-protocol
 
@@ -89,6 +90,11 @@ To be decided, but probably the `ccp` sub-protocol will be deprecated in favor o
 ## Changes to `paychan` sub-protocol
 
 * To be discussed. Basically, we will freeze it to a version of the master branch of https://github.com/interledgerjs/ilp-plugin-payment-channel-framework once it's implemented and tested there.
+
+# Changes from version 17q4 to version 18q1
+## Changes to `ilp` sub-protocol
+* Always (instead of optionally attach data to fulfillment like in https://github.com/interledgerjs/ilp-plugin-payment-channel-framework/pull/59. Note that this doesn't mean that the Interledger protocol enforces this, and the transfer still counts as completed even if your peer does not pass on the fulfillment-attached data, or changes it while passing it on.
+
 
 # BTP
 
