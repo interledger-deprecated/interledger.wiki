@@ -7,7 +7,7 @@
 When you set up an IToT node, it doesn't matter which ledger you connect to first. Just like it doesn't matter whether you connect to the internet via WiFi or Ethernet or 3G. The easiest way to set up an IToT node, so far, is using a NodeJS script running on your laptop, in combination with an XRP testnet account. First, we need an Interledger payment script. Interledger payments are quite simple in fact, you just need to generate a random string called the fulfillment, and then send the SHA256 hash of that fulfillment along with your ledger-specific transfer. If you pay to yourself then you can easily reply to the incoming payment from the same script, using the fulfillment of the SHA256 condition. In a NodeJS script, this can be done as follows:
 
 * Install NodeJS version 6 or higher, for instance using the [Node Version Manager (nvm)](https://github.com/creationix/nvm#installation).
-* Run `npm install crypto ilp-packet uuid`
+* Run `npm install crypto ilp-packet uuid ilp-plugin-xrp-escrow`
 * save the following code as `test-payment.js`:
 ```js
 const crypto = require('crypto')
@@ -48,9 +48,7 @@ module.exports = function(sender, receiver, connector) {
 }
 ```
 The next step is to get an XRP testnet wallet! :) So go to https://ripple.com/build/ripple-test-net/ and click 'Generate credentials'. Now put the values from there in a second NodeJS script, called 'xrp-tester.js'. Say your `'ADDRESS'` is for instance 'rKVxyVcWApvaKCEhEiXgJWdg2hdGuTwDEV' and your `'SECRET'` is for instance 'shRm6dnkLMzTxBUMgCy6bB6jweS3X'. As you can see, your wallet already contains 10,000 test-XRP, and on the right you see the server for `'WEBSOCKETS'` is 'wss://s.altnet.rippletest.net:51233'.
-The only other thing you need to know to complete your xrp-tester.js script, is that we're running a service at XRP testnet address 'rPpjQCZL3tzXPo4Qx8Fm7Pe5s1Xsa98cHg', which you can use as the `CONNECTOR` to test against. So now you can compose the second NodeJS script, using all those values:
-* Download the plugin for connecting to XRP: `michielbdejong/ilp-plugin-xrp-escrow#mj-ledger-prefix` (once https://github.com/ripple/ilp-plugin-xrp-escrow/pull/9 gets merged, just `npm install ilp-plugin-xrp-escrow` will work as well)
-* Save the following as xrp-tester.js (but filling in your own values for ADDRESS and SECRET):
+The only other thing you need to know to complete your xrp-tester.js script, is that we're running a service at XRP testnet address 'rPpjQCZL3tzXPo4Qx8Fm7Pe5s1Xsa98cHg', which you can use as the `CONNECTOR` to test against. So now you can compose the second NodeJS script, using all those values. Save the following as xrp-tester.js (but filling in your own values for ADDRESS and SECRET):
 ```js
 // the values from earlier, fill in your own ones here!
 const ADDRESS='rKVxyVcWApvaKCEhEiXgJWdg2hdGuTwDEV'
