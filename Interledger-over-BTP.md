@@ -56,7 +56,7 @@ Nodes are no longer required to implement the following functions:
 * Payments, Fulfillments, and Rejections sent inside BTP Prepare, Fulfill, and Reject calls
 * Payment channel updates sent in BTP Response calls (when responding to a fulfillment)
 
-Furthermore, note that the BTP-level balance was effectively inverted; the `Prepare` call that existed in 17Q3 and 17Q4 would decrease the sender's "balance", and increase their "unsecuredAmount". In 18Q1, that call is deprecated, as is the concept of BTP-level balance. There still is a concept of "unsecuredAmount", but the newly introduced `Transfer` call does not increase it, but instead decreases it. 
+Furthermore, note that the BTP-level balance was effectively inverted; the `Prepare` call that existed in 17Q3 and 17Q4 would decrease the sender's "balance", and increase their "unsecuredAmount". In 18Q1, that call is deprecated, as is the concept of BTP-level balance. There still is a concept of "unsecuredAmount", but the newly introduced `Transfer` call does not increase it. Instead, the Interledger payments that now travel inside BTP Message calls increase the sender's unsecuredAmount, and the BTP Transfer call can instead be used to decrease one's unsecuredAmount.
 
 # Changes between versions 17Q3 and 17Q4
 
