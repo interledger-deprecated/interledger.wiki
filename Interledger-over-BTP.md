@@ -53,7 +53,7 @@ Nodes are no longer required to implement the following functions:
 * ILQP
 * Interledger payments with fixed destination amounts
 * Type-1 and Type-10 Interledger payment packets, Type-9 Fulfillments and Type-8 Rejections, as specified in https://github.com/interledger/rfcs/blob/03c9bb21461dcc0b8e663f5702af21381310e01f/asn1/LegacyInterledgerProtocol.asn
-* Payments, Fulfillments, and Rejections sent inside BTP Prepare, Fulfill, and Reject packets
+* Payments, Fulfillments, and Rejections sent inside BTP Prepare, Fulfill, and Reject calls
 * Payment channel updates sent in BTP Response calls (when responding to a fulfillment)
 
 Furthermore, note that the BTP-level balance was effectively inverted; the `Prepare` call that existed in 17Q3 and 17Q4 would decrease the sender's "balance", and increase their "unsecuredAmount". In 18Q1, that call is deprecated, as is the concept of BTP-level balance. There still is a concept of "unsecuredAmount", but the newly introduced `Transfer` call does not increase it, but instead decreases it. 
