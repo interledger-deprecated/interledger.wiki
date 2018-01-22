@@ -37,6 +37,27 @@ Testnet nodes have six months to update their live deployed testnet nodes to a s
 
 Although the BTP spec does not change during the dev phase, sub-protocols like `auth`, `ilp`, `info`, `balance`, etcetrera can be introduced at any time during the dev phase, and can be expanded at any time (adding new call types to one), but breaking changes in any sub-protocols always need to be postponed until the next version.
 
+# Changes between versions 17Q4 and 18Q1
+
+From now on, nodes are required to implement the following functions:
+
+* Interledger payments with best-effort destination amounts
+* Type-12 Interledger payment packets, Type-13 Fulfillments, and Type-14 Rejections, as specified in https://github.com/interledger/rfcs/blob/03c9bb21461dcc0b8e663f5702af21381310e01f/asn1/InterledgerProtocol.asn
+* Payments, Fulfillments, and Rejections, sent inside BTP Message calls
+* Payment channel updates sent in BTP Transfer calls
+* BTP Bearer auth, as described in https://github.com/interledger/rfcs/pull/372
+
+Nodes are no longer required to implement the following functions:
+
+* The Vouch protocol and on-ledger escrow
+* ILQP
+* Interledger payments with fixed destination amounts
+* Type-1 and Type-10 Interledger payment packets, Type-9 Fulfillments and Type-8 Rejections, as specified in https://github.com/interledger/rfcs/blob/03c9bb21461dcc0b8e663f5702af21381310e01f/asn1/LegacyInterledgerProtocol.asn
+* Payments, Fulfillments, and Rejections sent inside BTP Prepare, Fulfill, and Reject packets
+* Payment channel updates sent in BTP Response calls (when responding to a fulfillment)
+
+Furthermore, note that the BTP-level balance was effectively inverted; the `Prepare` call that existed in 17Q3 and 17Q4 would decrease the sender's "balance", and increase their "unsecuredAmount". In 18Q1, that call is deprecated, as is the concept of BTP-level balance. There still is a concept of "unsecuredAmount", but the newly introduced `Transfer` call does not increase it, but instead decreases it. 
+
 # Changes between versions 17Q3 and 17Q4
 
 This document describes version 17Q3 of the Interledger Testnet Stack. Version 17Q4 differs from version 17Q3 in the following ways (note this list is still subject to change, as not all sub-protocols that existed in 17Q3 have been added to 17Q4 yet):
