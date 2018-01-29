@@ -47,6 +47,9 @@ From now on, nodes are required to implement the following functions:
 * Payment channel updates sent in BTP Transfer calls
 * BTP Bearer auth, as described in https://github.com/interledger/rfcs/pull/372
 * The newer version of the info protocol, see https://github.com/interledgerjs/ilp-plugin-xrp-asym-client/blob/v1.1.0/index.js#L115-L119
+* Always (instead of optionally attach data to fulfillment like in https://github.com/interledgerjs/ilp-plugin-payment-channel-framework/pull/59. Note that this doesn't mean that the Interledger protocol enforces this, and the transfer still counts as completed even if your peer does not pass on the fulfillment-attached data, or changes it while passing it on.
+* The 'paychan' protocol was split into 'channel', 'fund_channel', 'channel_signature', 'last_claim' which travel on BTP Message calls (see https://github.com/interledgerjs/ilp-plugin-xrp-asym-server/blob/v1.0.3/index.js#L249-L252), and 'claim', which travels on BTP Transfer calls.
+* It's not yet decided what we'll do with the 'balance' protocol.
 
 Nodes are no longer required to implement the following functions:
 
@@ -113,11 +116,6 @@ To be decided, but probably the `ccp` sub-protocol will be deprecated in favor o
 ## Changes to `paychan` sub-protocol
 
 * To be discussed. Basically, we will freeze it to a version of the master branch of https://github.com/interledgerjs/ilp-plugin-payment-channel-framework once it's implemented and tested there.
-
-# Changes from version 17q4 to version 18q1
-## Changes to `ilp` sub-protocol
-* Always (instead of optionally attach data to fulfillment like in https://github.com/interledgerjs/ilp-plugin-payment-channel-framework/pull/59. Note that this doesn't mean that the Interledger protocol enforces this, and the transfer still counts as completed even if your peer does not pass on the fulfillment-attached data, or changes it while passing it on.
-
 
 # BTP
 
