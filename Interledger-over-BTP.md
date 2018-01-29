@@ -49,7 +49,9 @@ From now on, nodes are required to implement the following functions:
 * The newer version of the info protocol, see https://github.com/interledgerjs/ilp-plugin-xrp-asym-client/blob/v1.1.0/index.js#L115-L119
 * Always (instead of optionally attach data to fulfillment like in https://github.com/interledgerjs/ilp-plugin-payment-channel-framework/pull/59. Note that this doesn't mean that the Interledger protocol enforces this, and the transfer still counts as completed even if your peer does not pass on the fulfillment-attached data, or changes it while passing it on.
 * The 'paychan' protocol was split into 'channel', 'fund_channel', 'channel_signature', 'last_claim' which travel on BTP Message calls (see https://github.com/interledgerjs/ilp-plugin-xrp-asym-server/blob/v1.0.3/index.js#L249-L252), and 'claim', which travels on BTP Transfer calls.
-* It's not yet decided what we'll do with the 'balance' protocol.
+* IL-DCP on top of the 'ilp' protocol.
+* (only needed for leaf nodes) psk2 on top of the 'ilp' protocol.
+* (only needed for leaf nodes) http-ilp and payment pointers as ways to set up psk2 payments
 
 Nodes are no longer required to implement the following functions:
 
@@ -60,6 +62,7 @@ Nodes are no longer required to implement the following functions:
 * Payments, Fulfillments, and Rejections sent inside BTP Prepare, Fulfill, and Reject calls
 * Payment channel updates sent in BTP Response calls (when responding to a fulfillment)
 * The previous version of the info protocol
+* The balance protocol
 
 Furthermore, note that the BTP-level balance was effectively inverted; the `Prepare` call that existed in 17Q3 and 17Q4 would decrease the sender's "balance", and increase their "unsecuredAmount". In 18Q1, that call is deprecated, as is the concept of BTP-level balance. There still is a concept of "unsecuredAmount", but the newly introduced `Transfer` call does not increase it. Instead, the Interledger payments that now travel inside BTP Message calls increase the sender's unsecuredAmount, and the BTP Transfer call can instead be used to decrease one's unsecuredAmount.
 
