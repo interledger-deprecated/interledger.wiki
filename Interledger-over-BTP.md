@@ -1,4 +1,6 @@
-This wiki-page defines version 1 of the testnet-of-testnets, from the point of view of messages exchanged on the wire. It does not describe the part of the interaction which goes via one of the blockchain testnets, only the direct node-to-node communication.
+This wiki-page defines versions 17Q3 and 17Q4 of the Interledger testnet, from the point of view of messages exchanged on the wire. It does not describe the part of the interaction which goes via one of the blockchain testnets, only the direct node-to-node communication.
+
+For the description of the testnet-18Q1 version of Interledger, see https://github.com/interledger/interledger/wiki/18Q1.
 
 # Versioning
 Currently, '17Q3' is the only live version, and '17Q4' will be implemented in Amundsen soon. Testnet nodes can then choose which of the two they prefer to use. Each version is available for a year (dev phase + live phase), and a new version will be added each quarter (on 1 January, 1 April, 1 July, and 1 October), to create overlapping version updates. So the release schedule looks as follows:
