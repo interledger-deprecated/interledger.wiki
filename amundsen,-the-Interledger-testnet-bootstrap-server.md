@@ -20,14 +20,12 @@ btp+wss://<user>@<token>:amundsen.ilpdemo.org/api/17q4
 ## 18Q1
 
 Amundsen's interface for version 18Q1 of the Interledger stack has multiple endpoints:
-```sh
 * BTP+none/stripe/flutterwave: `btp+wss://<token>:amundsen.ilpdemo.org:1810`
 * BTP+XRP: `btp+wss://<token>:amundsen.ilpdemo.org:1811`
 * BTP+LND: `btp+wss://<token>:amundsen.ilpdemo.org:1812`
 * BTP+ETH: `btp+wss://<token>:amundsen.ilpdemo.org:1813`
 * HTTP-HEAD: `https://amundsen.ilpdemo.org:1810/head`
 * HTTP-OER: `https://amundsen.ilpdemo.org:1810/oer`
-```
 
 ## 18Q2
 
