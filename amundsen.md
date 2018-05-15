@@ -2,7 +2,13 @@
 
 ## 18Q2
 
-To be announced.
+ILPv4, IL-DCP, routing as implemented in https://www.npmjs.com/package/ilp-connector version 21.3.0.
+
+http-ilp, web-monetization, and web-payments all with payment pointers.
+
+BTP/2.0 and http-oer unchanged from 18Q1, and on the same ports (but http-head deprecated).
+
+Transport-layer is still PSK-2, with STREAM-1.0 coming soon.
 
 ## 18Q1
 
